@@ -1,0 +1,170 @@
+@mixin reset {
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   SIDEBAR
+   ========================= */
+
+.aside-container {
+  width: 285px;
+  height: 100vh;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  justify-content: center;
+}
+
+.aside-menu {
+  @include reset();
+  width: 100%;
+  list-style: none;
+  padding: 12px;
+}
+
+.aside-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MAIN LINK */
+.aside-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #a9abaf;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+
+  &:hover {
+    background: #2a2a2d;
+    color: #fff;
+  }
+
+  &.active {
+    background: #1c2b42;
+    color: #669df1;
+  }
+
+  &.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 16px;
+    width: 3px;
+    background: #669df1;
+    border-radius: 999px;
+  }
+}
+
+/* SPACES TOGGLE */
+.space-toggle {
+  justify-content: space-between;
+}
+
+.arrow {
+  margin-left: auto;
+}
+
+/* SUBMENU */
+.aside-submenu {
+  margin-left: 28px;
+  padding-left: 12px;
+  border-left: 1px solid #2f2f35;
+  animation: dropdown 0.2s ease;
+}
+
+/* SIDEBAR PROJECT ITEM */
+.aside-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #bdbdbd;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background: #2a2a2d;
+    color: #fff;
+  }
+}
+
+.aside-project-active {
+  background: #1c2b42;
+  color: #669df1;
+}
+
+/* =========================
+   SPACES PAGE
+   ========================= */
+
+.spaces-project {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #cfcfcf;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: #2a2a2d;
+    color: #fff;
+  }
+}
+
+.spaces-project-active {
+  background: #1c2b42;
+  color: #669df1;
+  font-weight: 500;
+}
+
+/* DOT */
+.project-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.spaces-project-active .project-dot,
+.aside-project-active .project-dot {
+  background: #669df1;
+}
+
+/* ANIMATION */
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aside-project-active {
+  background-color: #1c2b42;
+  color: #669df1;
+}
+
+.project-dot {
+  width: 1px;
+  height: 15px;
+}
+
+.aside-project-active .project-dot,
+.spaces-project-active .project-dot {
+  background-color: #669df1;
+}

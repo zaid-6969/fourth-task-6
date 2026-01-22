@@ -1,0 +1,522 @@
+@import "_colors";
+// @use "_colors" as mycolor;
+
+// body{
+//     background-color: $color2;
+//     color: $color1;
+// }
+
+// using slice or splice method like passing two or more color in one array and selecting color useing array method setting the value using index //
+
+// body{
+//     background-color: nth($color1,1);
+//     color: $color1;
+// }
+
+// nesting
+
+// body {
+//   margin: 0px;
+//   padding: 0px;
+//   h1 {
+//     color: black;
+//     background: white;
+//   }
+//   p {
+//     color: black;
+//     background: white;
+//   }
+// }
+
+//Inheritance
+
+// button{
+//     width: 300px;
+//     height: 250px;
+//     color: white;
+//     background-color: black;
+// }
+
+// h1{
+//     @extend button;
+// }
+
+// function type
+
+// @mixin button($bgc, $color: white) {
+//   background-color: $bgc;
+//   color: $color;
+//   padding: 1rem 2rem;
+//   border: none;
+//   cursor: pointer;
+//   &:hover {
+//     opacity: 0.8;
+//   }
+//   &:active {
+//     opacity: 0.2;
+//   }
+// }
+
+// .btn1 {
+//   @include button(mycolor.$color2);
+// }
+// .btn2 {
+//   @include button(blue, white);
+// }
+// .btn3 {
+//   @include button(red, white);
+// }
+
+body {
+  overflow: hidden;
+  padding: 0px;
+  margin: 0px;
+  background-color: $color1;
+  color: $color2;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+@mixin common() {
+  padding: 0px;
+  margin: 0px;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  cursor: pointer;
+  font-weight: 700;
+  @include common();
+}
+
+h2 {
+  @include common();
+  cursor: pointer;
+  font-size: clamp(2rem, 1.5vw, 4rem);
+  color: #cecfd2;
+}
+
+p {
+  @include common();
+  font-size: clamp(1.05rem, 1vw, 2.25rem);
+  cursor: pointer;
+  font-weight: 500;
+  font-weight: 900;
+}
+
+button {
+  cursor: pointer;
+  font-size: clamp(0.9rem, 1vw, 2.1rem);
+  font-weight: 600;
+}
+
+.navbar-container {
+  @include common();
+  width: 97%;
+  height: 45px;
+  display: flex;
+  position: fixed;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 20px;
+  flex-direction: row;
+  background-color: $color1;
+  z-index: 10;
+  ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    @include common();
+    gap: 15px;
+    li {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      font-size: 20px;
+    }
+    img {
+      height: 25px;
+      width: 25px;
+      border-radius: 6px;
+    }
+    span {
+      height: 25px;
+      width: 25px;
+      font-size: 20px;
+    }
+  }
+  div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+    width: 60%;
+    input {
+      width: 70%;
+      height: 40%;
+      border-radius: 4px;
+      outline: none;
+      padding: 6px;
+      font-weight: 700;
+      background-color: #242528;
+      color: #7e8188;
+      border: 1px solid #7e8188;
+    }
+    button {
+      background-color: #669df1;
+      color: #000;
+      padding: 7px;
+      border: 0px;
+      font-weight: 300;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-self: center;
+      gap: 5px;
+      font-size: 15px;
+    }
+  }
+}
+.hr {
+  height: 1px;
+  width: 100%;
+  background-color: #a9abaf;
+  opacity: 0.2;
+}
+.main-container {
+  display: flex;
+  width: 100%;
+  height: 94vh;
+  padding-top: 45px;
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+.togglebtn {
+  background-color: #1f1f21;
+  color: #a9abaf;
+  outline: none;
+  border: 0;
+}
+
+/* FULL PAGE CENTER */
+
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.auth-page {
+  min-height: 100vh;
+  background: #0f1012;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* AUTH CARD */
+.auth-card {
+  width: 360px;
+  height: 350px;
+  background: #18191a;
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px #2a2b2e;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+/* TITLE */
+.auth-card h2 {
+  margin: 0 0 10px;
+  color: #e6e6e6;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* INPUT */
+.auth-card input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #242528;
+  border: 1px solid #2f3033;
+  border-radius: 6px;
+  color: #e6e6e6;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+
+.auth-card form{
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-card input::placeholder {
+  color: #9a9a9a;
+}
+
+.auth-card input:focus {
+  border-color: #669df1;
+  box-shadow: 0 0 0 2px rgba(102, 157, 241, 0.25);
+}
+
+/* BUTTON */
+.auth-card button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #669df1;
+  color: #0f1012;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+    width: 130px;
+}
+
+.auth-card button:hover {
+  background: #7aa9f5;
+}
+
+.auth-card button:active {
+  transform: scale(0.98);
+}
+
+.support-card-wrapper {
+  width: 265px;
+}
+
+.support-card {
+  display: flex;
+  background: #242528;
+  border-radius: 3px;
+  overflow: hidden;
+  color: #e5e7eb;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.accent-bar {
+  width: 30px;
+  background-color: #693200;
+}
+
+.card-content {
+  padding: 14px;
+  width: 100%;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-left {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.icon {
+  font-size: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 14px;
+
+  &:hover {
+    color: #f87171;
+  }
+}
+
+.card-body {
+  margin-top: 12px;
+}
+
+.section-title {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.count {
+  color: #60a5fa;
+}
+
+.divider {
+  height: 1px;
+  background: #374151;
+  margin: 10px 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ca3af;
+  width: 85%;
+}
+
+.arrow {
+  font-size: 14px;
+}
+
+
+/* ============================
+   USER ASSIGN DROPDOWN
+   ============================ */
+
+.user-dropdown {
+  position: relative;
+  width: 260px;
+  font-size: 14px;
+}
+
+/* 🔹 Trigger */
+.user-dropdown-trigger {
+  background-color: #242528;
+  border: 1px solid #3a3b3f;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #e5e7eb;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.user-dropdown-trigger:hover {
+  background-color: #2a2b2f;
+  border-color: #4b4c51;
+}
+
+/* 🔹 Arrow */
+.user-dropdown-trigger .arrow {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* 🔹 Dropdown menu */
+.user-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  background-color: #1f2023;
+  border: 1px solid #3a3b3f;
+  border-radius: 8px;
+
+  max-height: 220px;
+  overflow-y: auto;
+
+  z-index: 50;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* 🔹 User option */
+.user-option {
+  padding: 10px 12px;
+  color: #e5e7eb;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  transition: background 0.12s ease;
+}
+
+.user-option:hover {
+  background-color: #2a2b2f;
+}
+
+/* 🔹 Selected state */
+.user-option.selected {
+  background-color: rgba(102, 157, 241, 0.15);
+}
+
+/* 🔹 User name */
+.user-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 🔹 Checkmark */
+.user-option .check {
+  color: #669df1;
+  font-size: 14px;
+}
+
+/* ============================
+   SCROLLBAR (OPTIONAL POLISH)
+   ============================ */
+
+.user-dropdown-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.user-dropdown-menu::-webkit-scrollbar-thumb {
+  background-color: #3a3b3f;
+  border-radius: 10px;
+}
+
+.user-dropdown-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
