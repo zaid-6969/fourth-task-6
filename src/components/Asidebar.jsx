@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/Aside.scss";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -18,16 +18,21 @@ import { TbAdjustmentsFilled } from "react-icons/tb";
 import { useSelector } from "react-redux";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase/firebase";
+import StarredPopup from "../components/StarredPopup";
 
 const Asidebar = () => {
   const showBox = useSelector((state) => state.ui.showBox);
   const navigate = useNavigate();
-  const location = useLocation(); // ✅ REQUIRED
+  const location = useLocation();
 
   const [projects, setProjects] = useState([]);
   const [isSpacesOpen, setIsSpacesOpen] = useState(false);
+  const [showStarred, setShowStarred] = useState(false);
 
-  // 🔹 Fetch projects (Realtime)
+  // 🔥 REF FOR OUTSIDE CLICK
+  const starredRef = useRef(null);
+
+  /* 🔹 FETCH PROJECTS */
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "projects"), (snap) => {
       setProjects(
@@ -41,36 +46,69 @@ const Asidebar = () => {
     return () => unsub();
   }, []);
 
-  // ✅ AUTO OPEN SPACES WHEN INSIDE A PROJECT
+  /* 🔹 AUTO OPEN SPACES */
   useEffect(() => {
     if (location.pathname.startsWith("/spaces/")) {
       setIsSpacesOpen(true);
     }
   }, [location.pathname]);
 
+  /* 🔥 CLOSE STARRED ON OUTSIDE CLICK */
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        showStarred &&
+        starredRef.current &&
+        !starredRef.current.contains(e.target)
+      ) {
+        setShowStarred(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showStarred]);
+
   const asideMenu = [
     { icon: <IoPersonCircleOutline />, label: "For you", path: "/homeuser" },
     { icon: <IoMdTime />, label: "Recent", path: "/recent" },
-    { icon: <IoIosStarOutline />, label: "Starred", path: "/starred" },
+    { icon: <IoIosStarOutline />, label: "Starred" },
     { icon: <RiApps2AddLine />, label: "Apps", path: "/apps" },
     { icon: <IoReorderTwoSharp />, label: "Plans", path: "/plans" },
     { icon: <SiSaturn />, label: "Spaces", path: "/spaces" },
     { icon: <FiAlignCenter />, label: "Filters", path: "/filters" },
     { icon: <BsGrid1X2 />, label: "Dashboards", path: "/dashboards" },
     { icon: <FaUserFriends />, label: "Teams", path: "/teams" },
-    { icon: <TbAdjustmentsFilled />, label: "Customize sidebar", path: "/settings" },
+    {
+      icon: <TbAdjustmentsFilled />,
+      label: "Customize sidebar",
+      path: "/settings",
+    },
   ];
 
   return (
-    <div
-      className="aside-container"
-      style={{ display: showBox ? "flex" : "none" }}
-    >
+    <div className={`aside-container ${showBox ? "open" : "collapsed"}`}>
+
       <ul className="aside-menu">
         {asideMenu.map((item, index) => (
           <li key={index} className="aside-item">
-            {item.label === "Spaces" ? (
+            {/* ⭐ STARRED */}
+            {item.label === "Starred" ? (
+              <div
+                className="aside-link"
+                ref={starredRef}
+                onClick={() => setShowStarred((prev) => !prev)}
+              >
+                <span>{item.icon}</span>
+                <p>{item.label}</p>
+
+                {showStarred && (
+                  <StarredPopup onClose={() => setShowStarred(false)} />
+                )}
+              </div>
+            ) : item.label === "Spaces" ? (
               <>
+                {/* 🔹 SPACES TOGGLE */}
                 <div
                   className="aside-link space-toggle"
                   onClick={() => setIsSpacesOpen(!isSpacesOpen)}
@@ -78,10 +116,15 @@ const Asidebar = () => {
                   <span>{item.icon}</span>
                   <p>{item.label}</p>
                   <span className="arrow">
-                    {isSpacesOpen ? <IoChevronDown /> : <IoChevronForward />}
+                    {isSpacesOpen ? (
+                      <IoChevronDown />
+                    ) : (
+                      <IoChevronForward />
+                    )}
                   </span>
                 </div>
 
+                {/* 🔹 SPACES LIST */}
                 {isSpacesOpen && (
                   <ul className="aside-submenu">
                     {projects.map((project) => (

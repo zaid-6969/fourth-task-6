@@ -11,6 +11,7 @@ import WorkedOnTable from "../components/WorkedOn";
 import ProjectWorkTable from "../components/ProjectWorkTable";
 import { useAuth } from "../auth/AuthProvider";
 import ProjectAssignmentTable from "../components/ProjectAssignedProjectsTable";
+import StarredProjectsTable from "../components/StarredProjectsTable";
 
 const UsersPage = () => {
   const showModule = useSelector((state) => state.module.showModule);
@@ -73,11 +74,7 @@ const UsersPage = () => {
     {
       id: "Starred",
       label: "Starred",
-      content: (
-        <div>
-          <h2>⭐ Starred</h2>
-        </div>
-      ),
+      content:  <StarredProjectsTable/> ,
     },
     {
       id: "Boards",
