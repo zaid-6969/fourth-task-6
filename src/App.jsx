@@ -53,7 +53,7 @@ import Login from "./auth/Login";
 import Register from "./auth/Register";
 import AdminPage from "./pages/AdminPage";
 import UsersPage from "./pages/UsersPage";
-import Star from "./pages/star";
+import Star from "./pages/Star";
 
 import SpacesList from "./pages/SpacesList";
 import Spaces from "./pages/Spaces";
