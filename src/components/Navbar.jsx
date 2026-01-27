@@ -16,6 +16,8 @@ import { signInWithEmailAndPassword } from "firebase/auth/web-extension";
 import { CgProfile } from "react-icons/cg";
 import ProfileMenu from "../auth/LogOutreal";
 import { toggleTheme } from "../store/themeSlice";
+import { CiSun } from "react-icons/ci";
+import { FaMoon } from "react-icons/fa";
 
 const Navbar = () => {
   const dispatch = useDispatch();
@@ -90,7 +92,7 @@ const Navbar = () => {
             <ProfileMenu />
           </li> */}
           <button onClick={() => dispatchtheme(toggleTheme())}>
-            {theme === "dark" ? "Light theme" : "Dark theme"}
+            {theme === "dark" ? <CiSun /> : <FaMoon /> }
           </button>
         </ul>
       </div>

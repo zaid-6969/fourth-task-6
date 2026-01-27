@@ -1,8 +1,5 @@
 import { useState } from "react";
-import {
-  signInWithEmailAndPassword,
-  signInWithPopup,
-} from "firebase/auth";
+import { signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
 import { auth, db, googleProvider } from "../firebase/firebase";
 import { useNavigate, Link } from "react-router-dom";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -22,11 +19,7 @@ const Login = () => {
     setError("");
 
     try {
-      const result = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+      const result = await signInWithEmailAndPassword(auth, email, password);
 
       await handleUserData(result.user);
     } catch (err) {
@@ -92,17 +85,18 @@ const Login = () => {
           <button type="submit">Login</button>
         </form>
 
-        <button className="google-btn">
-          <Link to="/register" style={{textDecoration:'none',color:'white'}} className="register-link">
-            Register
-          </Link>
+        <button onClick={handleGoogleLogin} className="google-btn">
+          Sign up with Google
         </button>
 
         {/* 🔹 REGISTER BUTTON */}
         <p className="auth-footer">
-         Do you have a google account?{" "}
-          <Link onClick={handleGoogleLogin} className="register-link">
-            Sign up with Google
+          Do you have a google account?{" "}
+          <Link
+            to="/register"
+            className="register-link"
+          >
+            Register
           </Link>
         </p>
       </div>
