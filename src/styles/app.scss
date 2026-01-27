@@ -215,7 +215,7 @@ button {
   width: 100%;
   background: var(--border);
   opacity: 0.4;
-  margin: 5px;
+  margin-bottom: 15px;
 }
 
 .main-container {
@@ -230,7 +230,7 @@ button {
 }
 
 .togglebtn {
-  background: var(--surface);
+  background-color: #ffffff00;
   color: var(--muted);
   border: 0;
   outline: none;

@@ -57,6 +57,14 @@
   height: 2px;
 }
 
+.tabss{
+  background: none;
+  border: none;
+   font-size: 14px;
+  cursor: pointer;
+  color: #555;
+}
+
 .tab:hover::after {
   background-color: #999;
 }

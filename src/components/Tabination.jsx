@@ -19,7 +19,7 @@ const Tabination = ({ tabs = [] }) => {
           <div  className={`tab ${activeTab === tab.id ? "active" : ""}`}  key={tab.id}>
             <span>{tab.icon}</span>
           <button
-            className={`tab `}
+            className={`tabss `}
             onClick={() => setActiveTab(tab.id)}
           >
             {tab.label}
