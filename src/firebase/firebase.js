@@ -1,7 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore"; 
+import { getAuth, GoogleAuthProvider } from "firebase/auth"; // ✅ FIX
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD0dz85WHuo-nYvbuXlVatNi1kP7f32ZfI",
@@ -10,11 +10,17 @@ const firebaseConfig = {
   storageBucket: "auth-e9cf8.firebasestorage.app",
   messagingSenderId: "1076805857812",
   appId: "1:1076805857812:web:62c9260df5a7de34c56d01",
-  measurementId: "G-WELXRM43MB"
+  measurementId: "G-WELXRM43MB",
 };
 
 const app = initializeApp(firebaseConfig);
+
+// ✅ Analytics (safe for web)
 const analytics = getAnalytics(app);
 
+// ✅ Auth & Firestore
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+
+// ✅ Google Provider
+export const googleProvider = new GoogleAuthProvider();

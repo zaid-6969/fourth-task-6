@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth, db } from "../firebase/firebase";
-import { useNavigate } from "react-router-dom";
+import {
+  signInWithEmailAndPassword,
+  signInWithPopup,
+} from "firebase/auth";
+import { auth, db, googleProvider } from "../firebase/firebase";
+import { useNavigate, Link } from "react-router-dom";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
 const ADMIN_EMAIL = "admin@gmail.com";
@@ -13,6 +16,7 @@ const Login = () => {
 
   const navigate = useNavigate();
 
+  // 🔹 EMAIL LOGIN
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
@@ -24,28 +28,40 @@ const Login = () => {
         password
       );
 
-      const user = result.user;
-
-      // 🔹 ENSURE USER EXISTS IN FIRESTORE
-      const userRef = doc(db, "users", user.uid);
-      const userSnap = await getDoc(userRef);
-
-      if (!userSnap.exists()) {
-        await setDoc(userRef, {
-          email: user.email,
-          role: user.email === ADMIN_EMAIL ? "admin" : "user",
-          createdAt: Date.now(),
-        });
-      }
-
-      // 🔹 NAVIGATION
-      if (user.email === ADMIN_EMAIL) {
-        navigate("/admin", { replace: true });
-      } else {
-        navigate("/homeuser", { replace: true });
-      }
+      await handleUserData(result.user);
     } catch (err) {
       setError(err.message);
+    }
+  };
+
+  // 🔹 GOOGLE LOGIN
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      await handleUserData(result.user);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // 🔹 FIRESTORE + ROLE HANDLING
+  const handleUserData = async (user) => {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+      await setDoc(userRef, {
+        name: user.displayName || "",
+        email: user.email,
+        role: user.email === ADMIN_EMAIL ? "admin" : "user",
+        createdAt: Date.now(),
+      });
+    }
+
+    if (user.email === ADMIN_EMAIL) {
+      navigate("/admin", { replace: true });
+    } else {
+      navigate("/homeuser", { replace: true });
     }
   };
 
@@ -57,6 +73,7 @@ const Login = () => {
         <form onSubmit={handleLogin}>
           <input
             type="email"
+            placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -64,6 +81,7 @@ const Login = () => {
 
           <input
             type="password"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -73,6 +91,20 @@ const Login = () => {
 
           <button type="submit">Login</button>
         </form>
+
+        <button onClick={handleGoogleLogin} className="google-btn">
+          <Link to="/register" style={{textDecoration:'none',color:'white'}} className="register-link">
+            Register
+          </Link>
+        </button>
+
+        {/* 🔹 REGISTER BUTTON */}
+        <p className="auth-footer">
+         Do you have a google account?{" "}
+          <Link to="/register" className="register-link">
+            Sign up with Google
+          </Link>
+        </p>
       </div>
     </div>
   );
