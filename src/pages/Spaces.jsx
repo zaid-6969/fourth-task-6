@@ -66,14 +66,13 @@ const Spaces = () => {
         <p>spaces</p>
 
         <div className="topic-spaces">
-          <div>
-            <img src={image} alt="" />
+          <div className="spaces-first-icon">
             <h3>{project.name}</h3>
             <span><GiThreeFriends /></span>
             <span><BsThreeDots /></span>
           </div>
 
-          <div>
+          <div className="spaces-second-icon">
             <span><FiShare2 /></span>
             <span><AiOutlineThunderbolt /></span>
             <span><TiArrowMaximise /></span>

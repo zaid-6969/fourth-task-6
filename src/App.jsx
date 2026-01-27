@@ -41,34 +41,37 @@
 
 // export default App;
 
-import React from "react";
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
 import { Route, Routes } from "react-router-dom";
 import "./styles/app.scss";
 
 import MainLayout from "./layout/MainLayout";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import AdminRoute from "./auth/AdminRoute";
-
 import Login from "./auth/Login";
 import Register from "./auth/Register";
 
 import AdminPage from "./pages/AdminPage";
 import UsersPage from "./pages/UsersPage";
-import Star from "./pages/Star";
 import SpacesList from "./pages/SpacesList";
 import Spaces from "./pages/Spaces";
+import Star from "./pages/Star";
 
 const App = () => {
+  const theme = useSelector((state) => state.theme.mode);
+
+  useEffect(() => {
+    document.body.setAttribute("data-theme", theme);
+  }, [theme]);
+
   return (
     <Routes>
-      {/* ================= AUTH ROUTES ================= */}
       <Route path="/" element={<Login />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* ================= APP ROUTES ================= */}
       <Route element={<MainLayout />}>
-        {/* ADMIN */}
         <Route
           path="/admin"
           element={
@@ -78,7 +81,6 @@ const App = () => {
           }
         />
 
-        {/* USER HOME */}
         <Route
           path="/homeuser"
           element={
@@ -88,7 +90,6 @@ const App = () => {
           }
         />
 
-        {/* SPACES */}
         <Route
           path="/spaces"
           element={
@@ -107,7 +108,6 @@ const App = () => {
           }
         />
 
-        {/* FALLBACK */}
         <Route
           path="/*"
           element={

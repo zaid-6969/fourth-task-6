@@ -4,6 +4,7 @@ import uiReducer from "./uiSlice";
 import moduleReducer from "./module";
 import kanbanReducer from "./kanbanSlice";
 import projectReducer from "./projectSlice";
+import themeReducer from "./themeSlice";
 
 export const store = configureStore({
   reducer: {
@@ -12,5 +13,6 @@ export const store = configureStore({
     module: moduleReducer,
     kanban: kanbanReducer,
     project: projectReducer,
+    theme: themeReducer,
   },
 });

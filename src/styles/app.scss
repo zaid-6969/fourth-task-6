@@ -67,40 +67,50 @@
 //   @include button(red, white);
 // }
 
+@import "_colors";
+@import "_card";
+
+/* =========================
+   GLOBAL
+   ========================= */
+
 body {
   overflow: hidden;
-  padding: 0px;
-  margin: 0px;
-  background-color: $color1;
-  color: $color2;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 @mixin common() {
-  padding: 0px;
-  margin: 0px;
+  margin: 0;
+  padding: 0;
 }
+
+/* =========================
+   TYPOGRAPHY
+   ========================= */
 
 h1 {
   font-size: clamp(2rem, 4vw, 4rem);
-  cursor: pointer;
   font-weight: 700;
+  cursor: pointer;
   @include common();
 }
 
 h2 {
-  @include common();
-  cursor: pointer;
   font-size: clamp(2rem, 1.5vw, 4rem);
   color: #cecfd2;
+  cursor: pointer;
+  @include common();
 }
 
 p {
-  @include common();
   font-size: clamp(1.05rem, 1vw, 2.25rem);
-  cursor: pointer;
-  font-weight: 500;
   font-weight: 900;
+  cursor: pointer;
+  @include common();
 }
 
 button {
@@ -109,82 +119,105 @@ button {
   font-weight: 600;
 }
 
+/* =========================
+   NAVBAR
+   ========================= */
+
 .navbar-container {
   @include common();
   width: 97%;
   height: 45px;
-  display: flex;
   position: fixed;
+  top: 0;
+  left: 0;
+
+  display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-left: 20px;
-  padding-right: 20px;
-  flex-direction: row;
-  background-color: $color1;
+  padding: 0 20px;
+
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   z-index: 10;
+
   ul {
     display: flex;
     align-items: center;
     list-style: none;
-    @include common();
     gap: 15px;
+    @include common();
+
     li {
       display: flex;
-      flex-direction: row;
-      justify-content: center;
       align-items: center;
       gap: 5px;
       font-size: 20px;
     }
+
     img {
-      height: 25px;
       width: 25px;
+      height: 25px;
       border-radius: 6px;
     }
+
     span {
-      height: 25px;
       width: 25px;
+      height: 25px;
       font-size: 20px;
     }
   }
+
   div {
     display: flex;
     align-items: center;
     gap: 15px;
-    height: 100%;
     width: 60%;
+    height: 100%;
+
     input {
       width: 70%;
       height: 40%;
+      padding: 6px;
       border-radius: 4px;
       outline: none;
-      padding: 6px;
       font-weight: 700;
-      background-color: #242528;
-      color: #7e8188;
-      border: 1px solid #7e8188;
+
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
+
     button {
-      background-color: #669df1;
-      color: #000;
+      background: var(--primary);
+      color: #fff;
       padding: 7px;
-      border: 0px;
-      font-weight: 300;
+      border: 0;
       border-radius: 4px;
+
       display: flex;
       align-items: center;
-      justify-self: center;
       gap: 5px;
+
       font-size: 15px;
+      font-weight: 300;
     }
   }
+
+  .profile-letter {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
 }
+
 .hr {
   height: 1px;
   width: 100%;
-  background-color: #a9abaf;
-  opacity: 0.2;
+  background: var(--border);
+  opacity: 0.4;
+  margin: 5px;
 }
+
 .main-container {
   display: flex;
   width: 100%;
@@ -193,43 +226,43 @@ button {
 }
 
 ::-webkit-scrollbar {
-  width: 0px;
+  width: 0;
 }
 
 .togglebtn {
-  background-color: #1f1f21;
-  color: #a9abaf;
-  outline: none;
+  background: var(--surface);
+  color: var(--muted);
   border: 0;
+  outline: none;
 }
 
-/* FULL PAGE CENTER */
+/* =========================
+   AUTH PAGES
+   ========================= */
 
-.auth-container {
+.auth-container,
+.auth-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .auth-page {
-  min-height: 100vh;
-  background: #0f1012;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--bg);
 }
 
-/* AUTH CARD */
+/* AUTH CARD (KEPT, THEME-SAFE) */
 .auth-card {
   width: 360px;
   height: 350px;
-  background: #18191a;
+  background: var(--surface);
   padding: 32px;
   border-radius: 10px;
+
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px #2a2b2e;
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px var(--border);
 
   display: flex;
   flex-direction: column;
@@ -238,71 +271,64 @@ button {
   gap: 16px;
 }
 
-/* TITLE */
 .auth-card h2 {
-  margin: 0 0 10px;
-  color: #e6e6e6;
+  margin-bottom: 10px;
+  color: var(--text);
   font-size: 22px;
-  text-align: center;
 }
 
-/* INPUT */
+.auth-card form {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
 .auth-card input {
   width: 100%;
   padding: 10px 12px;
-  background: #242528;
-  border: 1px solid #2f3033;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  color: #e6e6e6;
+  color: var(--text);
   font-size: 14px;
   outline: none;
-  transition:
-    border 0.2s,
-    box-shadow 0.2s;
-}
-
-.auth-card form{
-  width: 90%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 15px;
 }
 
 .auth-card input::placeholder {
-  color: #9a9a9a;
+  color: var(--muted);
 }
 
 .auth-card input:focus {
-  border-color: #669df1;
-  box-shadow: 0 0 0 2px rgba(102, 157, 241, 0.25);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.25);
 }
 
-/* BUTTON */
 .auth-card button {
   margin-top: 10px;
+  width: 130px;
   padding: 10px;
-  background: #669df1;
-  color: #0f1012;
+  background: var(--primary);
+  color: #fff;
   border: none;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    transform 0.1s;
-    width: 130px;
+  transition: background 0.2s, transform 0.1s;
 }
 
 .auth-card button:hover {
-  background: #7aa9f5;
+  opacity: 0.9;
 }
 
 .auth-card button:active {
   transform: scale(0.98);
 }
+
+/* =========================
+   SUPPORT CARD (UNCHANGED)
+   ========================= */
 
 .support-card-wrapper {
   width: 265px;
@@ -310,213 +336,91 @@ button {
 
 .support-card {
   display: flex;
-  background: #242528;
+  background: var(--surface);
   border-radius: 3px;
   overflow: hidden;
-  color: #e5e7eb;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  color: var(--text);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   }
-}
-
-.accent-bar {
-  width: 30px;
-  background-color: #693200;
-}
-
-.card-content {
-  padding: 14px;
-  width: 100%;
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
 
 .card-left {
-  margin-top: 12px;
   display: flex;
+  align-items: center;
   gap: 10px;
 }
 
-.icon {
-  font-size: 22px;
-}
+/* =========================
+   PROFILE DROPDOWN
+   ========================= */
 
-.title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.subtitle {
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-.delete-btn {
-  background: transparent;
-  border: none;
-  color: #ef4444;
-  cursor: pointer;
-  font-size: 14px;
-
-  &:hover {
-    color: #f87171;
-  }
-}
-
-.card-body {
-  margin-top: 12px;
-}
-
-.section-title {
-  font-size: 12px;
-  color: #9ca3af;
-  margin-bottom: 8px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.count {
-  color: #60a5fa;
-}
-
-.divider {
-  height: 1px;
-  background: #374151;
-  margin: 10px 0;
-}
-
-.footer {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #9ca3af;
-  width: 85%;
-}
-
-.arrow {
-  font-size: 14px;
-}
-
-
-/* ============================
-   USER ASSIGN DROPDOWN
-   ============================ */
-
-.user-dropdown {
+.profile-wrapper {
   position: relative;
-  width: 260px;
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  width: 60px;
 }
 
-/* 🔹 Trigger */
-.user-dropdown-trigger {
-  background-color: #242528;
-  border: 1px solid #3a3b3f;
-  border-radius: 6px;
-  padding: 10px 12px;
-  color: #e5e7eb;
-  cursor: pointer;
+.profile-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 16px;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 
-  transition: border-color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-.user-dropdown-trigger:hover {
-  background-color: #2a2b2f;
-  border-color: #4b4c51;
+.profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
 }
 
-/* 🔹 Arrow */
-.user-dropdown-trigger .arrow {
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-/* 🔹 Dropdown menu */
-.user-dropdown-menu {
+.profile-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
+  top: calc(100% + 10px);
   right: 0;
 
-  background-color: #1f2023;
-  border: 1px solid #3a3b3f;
-  border-radius: 8px;
+  width: 200px;
+  padding: 10px;
 
-  max-height: 220px;
-  overflow-y: auto;
-
-  z-index: 50;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  background: var(--surface);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  z-index: 100;
 }
 
-/* 🔹 User option */
-.user-option {
-  padding: 10px 12px;
-  color: #e5e7eb;
+.profile-email {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  border-radius: 4px;
   cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  transition: background 0.12s ease;
 }
 
-.user-option:hover {
-  background-color: #2a2b2f;
+.profile-dropdown button:hover {
+  background: #dc2626;
 }
 
-/* 🔹 Selected state */
-.user-option.selected {
-  background-color: rgba(102, 157, 241, 0.15);
-}
-
-/* 🔹 User name */
-.user-name {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* 🔹 Checkmark */
-.user-option .check {
-  color: #669df1;
-  font-size: 14px;
-}
-
-/* ============================
-   SCROLLBAR (OPTIONAL POLISH)
-   ============================ */
-
-.user-dropdown-menu::-webkit-scrollbar {
-  width: 6px;
-}
-
-.user-dropdown-menu::-webkit-scrollbar-thumb {
-  background-color: #3a3b3f;
-  border-radius: 10px;
-}
-
-.user-dropdown-menu::-webkit-scrollbar-track {
-  background: transparent;
-}

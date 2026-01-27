@@ -1,5 +1,6 @@
 import React from "react";
 // import "../styles/SupportCard.scss";
+import '../styles/User.scss';
 
 const SupportCard = ({ children, showDelete = false, onDelete }) => {
   return (
@@ -9,7 +10,7 @@ const SupportCard = ({ children, showDelete = false, onDelete }) => {
 
         <div className="card-content">
           <div className="card-header">
-            <div className="card-left">
+            <div className="card-left" >
               <div className="icon">🎫</div>
               <div>
                 <div className="title">{children}</div>
@@ -41,9 +42,9 @@ const SupportCard = ({ children, showDelete = false, onDelete }) => {
               <span className="count">0</span>
             </div>
 
-            <div className="divider"></div>
-
-            <div className="footer">
+            <div className="hr"></div>
+                         
+            <div className="footer" style={{fontSize:'12px'}}>
               <span>3 queues</span>
               <span className="arrow">⌄</span>
             </div>

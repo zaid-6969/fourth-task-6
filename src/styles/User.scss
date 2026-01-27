@@ -1,30 +1,36 @@
+/* =========================
+   LAYOUT
+========================= */
+
 .landing-container {
   width: 100%;
   height: 94vh;
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
-  // align-items: center;
-  // justify-content: start;
 }
+
 .landing {
   width: 90%;
-  height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: start;
   padding: 15px;
 }
+
 .tabination-topic {
   display: flex;
   justify-content: space-between;
 }
+
 .tabination {
   width: 100%;
-  height: auto;
   display: flex;
   flex-direction: column;
 }
+
+/* =========================
+   TABS
+========================= */
 
 .tabs {
   display: flex;
@@ -41,26 +47,7 @@
   position: relative;
 }
 
-/* Hover → underline only */
-.tabb:hover::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 2px;
-  background-color: #999;
-}
-
-/* Active tab */
-
-.tabb.tab.active {
-  color: #669df1; /* blue text */
-  button {
-    color: #669df1; /* blue text */
-  }
-}
-
+.tab:hover::after,
 .tab.active::after {
   content: "";
   position: absolute;
@@ -68,86 +55,86 @@
   bottom: -1px;
   width: 100%;
   height: 2px;
+}
+
+.tab:hover::after {
+  background-color: #999;
+}
+
+.tab.active {
+  color: #669df1;
+}
+
+.tab.active::after {
   background-color: #669df1;
 }
+
+/* =========================
+   TAB CONTENT + SCROLLBAR
+========================= */
 
 .tab-content {
   width: 100%;
   overflow: scroll;
 
-  /* Firefox */
   scrollbar-width: thin;
   scrollbar-color: #6b6b6b transparent;
 
-  /* Chrome, Edge, Safari */
   &::-webkit-scrollbar {
-    height: 8px; // 👈 horizontal scrollbar
-    width: 8px; // 👈 vertical scrollbar
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
+    width: 8px;
+    height: 8px;
   }
 
   &::-webkit-scrollbar-thumb {
     background-color: #6b6b6b;
     border-radius: 999px;
   }
-
-  &::-webkit-scrollbar-thumb:hover {
-    background-color: #9a9a9a;
-  }
 }
+
+/* =========================
+   CARD CONTAINER
+========================= */
 
 .card-container {
   width: 100%;
   height: 29vh;
   display: flex;
-  overflow: scroll;
+  align-items: center;
   gap: 10px;
+  overflow: scroll;
 }
 
-.user-card {
-  height: 100%;
-  width: 100%;
-  color: red;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
+/* =========================
+   SUPPORT CARD (THEME AWARE)
+========================= */
 
 .support-card {
-  display: flex;
   width: 255px;
-  height: auto;
-  background-color: #242528;
+  display: flex;
+  background-color: var(--card-bg);
   border-radius: 5px;
   overflow: hidden;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    0 2px 6px rgba(0, 0, 0, 0.15);
-}
+  border: 1px solid var(--card-border);
 
-.support-card:hover {
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.55),
-    0 2px 6px rgba(0, 0, 0, 0.35);
-  scale: 1.01;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    background-color: var(--card-hover);
+  }
 }
 
 .accent-bar {
-  width: 25px;
-  background: #693200;
+  width: 20px;
+  background: var(--card-accent);
 }
 
-/* Main content */
 .card-content {
   padding: 16px;
-  flex: 1;
-  color: #e6e6e6;
+  width: 80%;
+  color: var(--card-text);
+  margin-left: -15px;
 }
 
-/* Header */
 .card-header {
   display: flex;
   gap: 12px;
@@ -155,11 +142,15 @@
   margin-left: -13px;
 }
 
+.card-body {
+  margin-left: 25px;
+}
+
 .icon {
-  background-color: #ff9800;
-  color: #000;
   width: 28px;
   height: 28px;
+  background-color: #ff9800;
+  color: #000;
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -167,29 +158,12 @@
   font-size: 18px;
 }
 
-.card-header h4 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.subtitle {
-  font-size: 12px;
-  color: #a1a1aa;
-}
-
-/* Body */
-.card-body {
-  margin-left: 25px;
-}
-
+.subtitle,
 .section-title {
-  font-size: 13px;
-  color: #a1a1aa;
-  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--card-subtext);
 }
 
-/* Rows */
 .row {
   display: flex;
   justify-content: space-between;
@@ -198,225 +172,46 @@
 }
 
 .count {
-  background-color: #2f3033;
+  background-color: var(--card-count-bg);
+  color: var(--card-text);
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 12px;
 }
 
-.topic-spaces {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  font-size: 20px;
-  color: #e6e6e6;
-  div {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    span {
-      border: 1px solid #a1a1aa;
-      border-radius: 4px;
-      padding: 5px;
-      display: flex;
-    }
-  }
-  h3 {
-    margin: 0px;
-  }
-  img {
-    width: 25px;
-    height: 25px;
-    border-radius: 3px;
-  }
-}
-
-.tabination-kanba {
-  width: 100%;
-  ul {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-}
+/* =========================
+   MODAL
+========================= */
 
 .creation-module {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6); /* 👈 opacity effect */
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
   z-index: 10;
 }
+
 .create-task {
-  width: 50%;
   position: fixed;
+  width: 50%;
   top: 25%;
   right: 25%;
-  z-index: 20;
-  background-color: #242528;
+  background-color: var(--card-bg);
   padding: 50px;
   border-radius: 8px;
+  z-index: 20;
+  color: var(--card-text);
 }
-
-/* =====================
-   ADMIN PAGE
-   ===================== */
-
-.admin-page {
-  padding: 20px;
-  width: 100%;
-}
-
-/* TITLES */
-.admin-title {
-  font-size: 22px;
-  margin-bottom: 16px;
-  color: #e5e7eb;
-}
-
-.admin-subtitle {
-  margin-top: 32px;
-  margin-bottom: 12px;
-  font-size: 18px;
-  color: #e5e7eb;
-}
-
-/* FORM */
-.admin-form {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* INPUT */
-.admin-input {
-  background-color: #242528;
-  border: 1px solid #3a3b3f;
-  color: #e5e7eb;
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-  min-width: 220px;
-  outline: none;
-}
-
-.admin-input::placeholder {
-  color: #9ca3af;
-}
-
-.admin-input:focus {
-  border-color: #669df1;
-  box-shadow: 0 0 0 1px rgba(102, 157, 241, 0.4);
-}
-
-/* MULTI SELECT */
-.admin-select {
-  background-color: #242528;
-  border: 1px solid #3a3b3f;
-  color: #e5e7eb;
-  padding: 8px;
-  border-radius: 6px;
-  font-size: 14px;
-  min-width: 220px;
-  min-height: 120px;
-  outline: none;
-}
-
-.admin-select option {
-  background-color: #242528;
-  color: #e5e7eb;
-}
-
-.admin-select option:checked {
-  background-color: #669df1;
-  color: #ffffff;
-}
-
-/* BUTTONS */
-.admin-btn {
-  // padding: 10px 16px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  border: none;
-  transition: background 0.2s ease;
-}
-
-.admin-btn.primary {
-  background-color: #669df1;
-  color: black;
-  padding: 8px;
-  border-radius: 2px;
-}
-
-.admin-btn.primary:hover {
-  background-color: #4f8df0;
-}
-
-.admin-btn.secondary {
-  background-color: transparent;
-  font-size: 13px;
-  color: #e5e7eb;
-}
-
-.admin-btn.secondary:hover {
-  background-color: #2e2f33;
-}
-
-.admin-btn:disabled {
-  background-color: #3a3b3f;
-  cursor: not-allowed;
-}
-
-/* PROJECT LIST */
-.admin-project-list {
-  display: flex;
-  gap: 20px;
-  width: 88%;
-  overflow: scroll;
-}
-
-.project-title {
-  font-size: 15px;
-  color: #e5e7eb;
-  margin-bottom: 4px;
-}
-
-.project-meta {
-  font-size: 12px;
-  color: #9ca3af;
-  margin-bottom: 8px;
-}
-
-/* EDIT MODE */
-.admin-edit-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
 
 /* =========================
-   WORKED ON – LIST VIEW
-   ========================= */
+   WORKED ON LIST
+========================= */
 
 .workedon-container {
-  background: #1b1c1f;
+  background: var(--card-bg);
   border-radius: 8px;
   padding: 12px;
 }
 
-.workedon-list {
-  display: flex;
-  flex-direction: column;
-}
-
-/* SINGLE ROW */
 .workedon-item {
   display: flex;
   justify-content: space-between;
@@ -426,112 +221,33 @@
   cursor: pointer;
 
   &:hover {
-    background: #242528;
+    background: var(--card-hover);
   }
-}
-
-/* LEFT SIDE */
-.workedon-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-/* CHECKBOX */
-.workedon-left input {
-  margin-top: 4px;
-}
-
-/* TEXT */
-.workedon-text {
-  display: flex;
-  flex-direction: column;
 }
 
 .workedon-title-text {
   font-size: 14px;
   font-weight: 500;
-  color: #ffffff;
-  margin: 0;
+  color: var(--card-text);
 }
 
 .workedon-meta {
   font-size: 12px;
-  color: #9ca3af;
-  margin-top: 2px;
+  color: var(--card-subtext);
 }
 
-/* STATUS */
-.workedon-status {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-weight: 500;
-}
-
-/* STATUS COLORS */
-.workedon-status.todo {
-  background: #2a2a2a;
-  color: #9ca3af;
-}
-
-.workedon-status.progress {
-  background: rgba(102, 157, 241, 0.15);
-  color: #669df1;
-}
-
-
-/* =========================
-   WORKED ON – HEADER
-   ========================= */
-
-.workedon-list-wrapper {
-  margin-top: 10px;
-}
-
-/* HEADER ROW */
 .workedon-header {
   display: flex;
   justify-content: space-between;
   padding: 8px 12px;
   font-size: 12px;
-  font-weight: 500;
-  color: #9ca3af;
-  text-transform: uppercase;
-  border-bottom: 1px solid #2a2a2a;
-  margin-bottom: 6px;
+  color: var(--card-subtext);
+  border-bottom: 1px solid var(--card-border);
 }
 
-/* Keep alignment same as rows */
-.workedon-header span:last-child {
-  padding-right: 6px;
-}
-
-.home-tabination {
-  height: 45vh;
-  overflow-y: auto;
-}
-
-
-.star-cell {
-  width: 36px;
-  text-align: center;
-  cursor: pointer;
-}
-
-.star {
-  font-size: 18px;
-  color: #888;
-  transition: color 0.2s ease;
-}
-
-.star:hover {
-  color: #facc15;
-}
-
-.star.active {
-  color: #facc15;
-}
+/* =========================
+   STAR
+========================= */
 
 .star-cell {
   width: 36px;
@@ -542,8 +258,30 @@
 .star {
   font-size: 18px;
   color: #9ca3af;
+
+  &:hover,
+  &.active {
+    color: #facc15;
+  }
 }
 
-.star.active {
-  color: #facc15;
+
+.topic-spaces{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spaces-first-icon{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.spaces-second-icon{
+  display: flex;
+  font-size: 20px;
+  gap: 15px;
 }

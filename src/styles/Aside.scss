@@ -1,3 +1,5 @@
+@import "_colors";
+
 @mixin reset {
   margin: 0;
   padding: 0;
@@ -8,10 +10,10 @@
 ========================= */
 
 .aside-container {
-  width: 260px; // ← your original width
+  width: 260px; /* original width */
   height: 100vh;
-  background-color: #1d1f23;
-  border-right: 1px solid #2a2a2a;
+  background: var(--bg); /* ✅ #1d1f23 */
+  border-right: 1px solid var(--border);
   transition: width 0.25s ease;
   overflow: hidden;
 }
@@ -37,6 +39,7 @@
   left: 0;
   top: 45px;
   z-index: 999;
+  background: var(--bg);
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
 }
 
@@ -75,20 +78,20 @@
   gap: 12px;
   padding: 10px 16px;
   font-size: 14px;
-  color: #a9abaf;
+  color: var(--muted);
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
   position: relative;
 
   &:hover {
-    background: #2a2a2d;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
   }
 
   &.active {
-    background: #1c2b42;
-    color: #669df1;
+    background: rgba(102, 157, 241, 0.15);
+    color: var(--primary);
   }
 
   &.active::before {
@@ -99,7 +102,7 @@
     transform: translateY(-50%);
     height: 16px;
     width: 3px;
-    background: #669df1;
+    background: var(--primary);
     border-radius: 999px;
   }
 }
@@ -119,7 +122,7 @@
 .aside-submenu {
   margin-left: 28px;
   padding-left: 12px;
-  border-left: 1px solid #2f2f35;
+  border-left: 1px solid var(--border);
   animation: dropdown 0.2s ease;
 }
 
@@ -129,19 +132,19 @@
   gap: 8px;
   padding: 8px 10px;
   font-size: 13px;
-  color: #bdbdbd;
+  color: var(--muted);
   border-radius: 5px;
   cursor: pointer;
 
   &:hover {
-    background: #2a2a2d;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
   }
 }
 
 .aside-project-active {
-  background: #1c2b42;
-  color: #669df1;
+  background: rgba(102, 157, 241, 0.15);
+  color: var(--primary);
 }
 
 /* DOT */
@@ -153,11 +156,11 @@
 }
 
 .aside-project-active .project-dot {
-  background: #669df1;
+  background: var(--primary);
 }
 
 /* =========================
-   STARRED POPUP (UNCHANGED)
+   STARRED POPUP
 ========================= */
 
 .starred-popup {
@@ -165,38 +168,11 @@
   left: 260px;
   top: 80px;
   width: 320px;
-  background: #2b2d31;
+  background: var(--surface);
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   z-index: 999;
-  color: #e5e7eb;
-}
-
-/* =========================
-   ANIMATION
-========================= */
-
-@keyframes dropdown {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.starred-popup {
-  position: fixed;
-  left: 260px;
-  top: 80px;
-  width: 320px;
-  background: #2b2d31;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-  z-index: 999;
-  color: #e5e7eb;
+  color: var(--text);
   display: flex;
   flex-direction: column;
 }
@@ -204,7 +180,7 @@
 .starred-header {
   padding: 12px 16px;
   font-weight: 600;
-  border-bottom: 1px solid #3a3c41;
+  border-bottom: 1px solid var(--border);
 }
 
 .starred-search {
@@ -212,19 +188,19 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border-bottom: 1px solid #3a3c41;
+  border-bottom: 1px solid var(--border);
 
   input {
     background: transparent;
     border: none;
     outline: none;
-    color: #fff;
+    color: var(--text);
     width: 100%;
     font-size: 14px;
   }
 
   svg {
-    color: #9ca3af;
+    color: var(--muted);
   }
 }
 
@@ -241,7 +217,7 @@
   cursor: pointer;
 
   &:hover {
-    background: #383a40;
+    background: rgba(255, 255, 255, 0.05);
   }
 }
 
@@ -256,19 +232,34 @@
 
 .starred-empty {
   padding: 16px;
-  color: #9ca3af;
+  color: var(--muted);
   font-size: 13px;
 }
 
 .starred-footer {
   padding: 10px 14px;
-  border-top: 1px solid #3a3c41;
+  border-top: 1px solid var(--border);
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--muted);
   cursor: pointer;
 
   &:hover {
-    background: #383a40;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+  }
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

@@ -13,29 +13,30 @@ import { toggleModule } from "../store/module";
 import Logout from "../auth/Logout";
 import { auth } from "../firebase/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth/web-extension";
+import { CgProfile } from "react-icons/cg";
+import ProfileMenu from "../auth/LogOutreal";
+import { toggleTheme } from "../store/themeSlice";
 
 const Navbar = () => {
   const dispatch = useDispatch();
   const showBox = useSelector((state) => state.ui.showBox);
 
-const loginUser = async (email, password) => {
-  try {
-    const { user } = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+  const loginUser = async (email, password) => {
+    try {
+      const { user } = await signInWithEmailAndPassword(auth, email, password);
 
-    return {
-      user,
-      role: user.email === "admin@gmail.com" ? "admin" : "user",
-    };
-  } catch (error) {
-    console.error("Login error:", error.message);
-    throw error;
-  }
-};
+      return {
+        user,
+        role: user.email === "admin@gmail.com" ? "admin" : "user",
+      };
+    } catch (error) {
+      console.error("Login error:", error.message);
+      throw error;
+    }
+  };
 
+  const dispatchtheme = useDispatch();
+  const theme = useSelector((state) => state.theme.mode);
 
   const handleLogout = async () => {
     await Logout(); // ✅ runs ONLY on click
@@ -63,7 +64,7 @@ const loginUser = async (email, password) => {
         </ul>
         <div>
           <input placeholder="🔍  Search" type="text" />
-          {(
+          {
             <button
               className="togglebtn"
               onClick={() => dispatch(toggleModule())}
@@ -73,7 +74,7 @@ const loginUser = async (email, password) => {
               </span>
               Create
             </button>
-          )}
+          }
         </div>
         <ul>
           <li>
@@ -85,6 +86,12 @@ const loginUser = async (email, password) => {
           <li onClick={handleLogout}>
             <LuSettings />
           </li>
+          {/* <li>
+            <ProfileMenu />
+          </li> */}
+          <button onClick={() => dispatchtheme(toggleTheme())}>
+            {theme === "dark" ? "Light theme" : "Dark theme"}
+          </button>
         </ul>
       </div>
       <div

@@ -1,50 +1,74 @@
+@import "_colors";
+
+/* =========================
+   WORK TABLE CONTAINER
+========================= */
+
 .worktable-container {
   margin-top: 16px;
-  background: #1b1c1f;
+  background: var(--surface);
   border-radius: 8px;
   overflow-x: auto;
+  border: 1px solid var(--border);
 }
 
-/* TABLE */
+/* =========================
+   TABLE
+========================= */
+
 .worktable {
   width: 100%;
-  border-collapse: collapse;
   min-width: 1000px;
+  border-collapse: collapse;
+  color: var(--text);
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
+
 .worktable thead {
-  background: #202126;
+  background: var(--bg);
 }
 
 .worktable th {
   padding: 10px 12px;
   font-size: 12px;
   font-weight: 600;
-  color: #9ca3af;
+  color: var(--muted);
   text-align: left;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
 }
 
-/* ROW */
+/* =========================
+   ROWS
+========================= */
+
 .worktable tbody tr {
   transition: background 0.15s ease;
 }
 
 .worktable tbody tr:hover {
-  background: #242528;
+  background: rgba(255, 255, 255, 0.04);
 }
 
-/* CELL */
+/* =========================
+   CELLS
+========================= */
+
 .worktable td {
   padding: 10px 12px;
   font-size: 13px;
-  color: #e5e7eb;
-  border-bottom: 1px solid #2a2a2a;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
-/* WORK COLUMN */
+/* =========================
+   WORK COLUMN
+========================= */
+
 .work-col {
   display: flex;
   align-items: center;
@@ -52,20 +76,24 @@
 }
 
 .task-key {
-  color: #669df1;
+  color: var(--primary);
   font-weight: 500;
 }
 
 .task-title {
-  color: #ffffff;
+  color: var(--text);
 }
 
-/* PRIORITY */
+/* =========================
+   PRIORITY
+========================= */
+
 .priority {
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .priority.medium {
@@ -78,22 +106,30 @@
   color: #ff5a5a;
 }
 
-/* STATUS */
+/* =========================
+   STATUS
+========================= */
+
 .status {
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
+/* NOTE:
+   class names with spaces must be escaped in CSS
+*/
+
 .status.to\ do {
-  background: #2a2a2a;
-  color: #9ca3af;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
 }
 
 .status.in\ progress {
   background: rgba(102, 157, 241, 0.15);
-  color: #669df1;
+  color: var(--primary);
 }
 
 .status.done {

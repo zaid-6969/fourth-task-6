@@ -1,5 +1,18 @@
-// $color1: rgb(255, 255, 255), rgb(0, 0, 0);
-$color1: #1f1f21;
-$color2: #a9abaf;
-$color5: #669df1;
+:root {
+  --bg: #1d1f23;        /* ✅ YOUR REQUESTED BG */
+  --surface: #242528;   /* cards / navbar / panels */
+  --border: #2f3136;
+  --text: #e6e6e6;
+  --muted: #9ca3af;
+  --primary: #669df1;
+}
 
+/* JIRA-LIKE LIGHT THEME */
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #dfe1e6;
+  --text: #172b4d;
+  --muted: #6b778c;
+  --primary: #0052cc;
+}

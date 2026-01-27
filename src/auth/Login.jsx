@@ -92,7 +92,7 @@ const Login = () => {
           <button type="submit">Login</button>
         </form>
 
-        <button onClick={handleGoogleLogin} className="google-btn">
+        <button className="google-btn">
           <Link to="/register" style={{textDecoration:'none',color:'white'}} className="register-link">
             Register
           </Link>
@@ -101,7 +101,7 @@ const Login = () => {
         {/* 🔹 REGISTER BUTTON */}
         <p className="auth-footer">
          Do you have a google account?{" "}
-          <Link to="/register" className="register-link">
+          <Link onClick={handleGoogleLogin} className="register-link">
             Sign up with Google
           </Link>
         </p>

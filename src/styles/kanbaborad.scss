@@ -1,3 +1,9 @@
+@import "_colors";
+
+/* =========================
+   BOARD LAYOUT
+========================= */
+
 .kanban-board {
   display: flex;
   gap: 15px;
@@ -7,22 +13,24 @@
 
 .landing {
   width: 97%;
-  height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: start;
   padding: 15px;
 }
 
-/* COLUMN */
+/* =========================
+   COLUMN
+========================= */
+
 .column {
   width: 25%;
-  background: #18191a;
+  background: var(--surface);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   max-height: 70vh;
   gap: 10px;
+  border: 1px solid var(--border);
 }
 
 /* COLUMN HEADER */
@@ -30,36 +38,13 @@
   margin: 0;
   padding: 12px;
   font-size: 16px;
-  color: #e6e6e6;
-  border-bottom: 1px solid #2f3033;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
 }
 
-.card {
-  background: #242528;
-  padding: 10px;
-  border-radius: 6px;
-  font-size: 14px;
-  cursor: grab;
-  height: 140px;
-}
-
-.card:active {
-  cursor: grabbing;
-}
-
-/* SCROLLBAR (DARK UI) */
-.column-items::-webkit-scrollbar {
-  width: 6px;
-}
-
-.column-items::-webkit-scrollbar-thumb {
-  background: #3a3b3c;
-  border-radius: 10px;
-}
-
-.column-items::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* =========================
+   COLUMN SCROLL
+========================= */
 
 .column-scroll {
   padding: 5px;
@@ -67,12 +52,29 @@
   flex-direction: column;
   gap: 5px;
   min-height: 88%;
-  height: auto;
 }
 
+.column-items::-webkit-scrollbar {
+  width: 6px;
+}
+
+.column-items::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.column-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   KANBAN CARD
+========================= */
+
 .kanban-card {
-  background: #242528;
-  color: #e5e7eb;
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
 
   padding: 12px 14px;
   margin-bottom: 10px;
@@ -85,37 +87,122 @@
   user-select: none;
 
   box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    0 6px 16px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px var(--border);
 
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
     background 0.15s ease;
-
-  &:hover {
-    background: #2c2d31;
-    transform: translateY(-1px);
-
-    box-shadow:
-      0 10px 24px rgba(0, 0, 0, 0.55),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  }
-
-  &:active {
-    cursor: grabbing;
-    transform: scale(0.98);
-  }
 }
+
+.kanban-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+
+.card-content {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.card-user {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.card-date {
+  font-size: 12px;
+  color: #facc15;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid #facc15;
+}
+
+/* =========================
+   DELETE (CARD + COLUMN)
+========================= */
+
+.delete-card,
+.delete-column {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+  opacity: 0;
+  transform: scale(0.9);
+
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.delete-card {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+.column-header:hover .delete-column,
+.kanban-card:hover .delete-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.delete-card:hover,
+.delete-column:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.delete-card:active,
+.delete-column:active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   ADD CARD BUTTON
+========================= */
 
 .add-card-btn {
   width: 100%;
   margin-top: 6px;
-
   background: transparent;
   border: none;
-  color: #9ca3af;
-
+  color: var(--muted);
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -123,13 +210,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-
   font-size: 13px;
+}
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-  }
+.add-card-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
 }
 
 .add-card-wrapper {
@@ -140,6 +226,10 @@
 .column:hover .add-card-wrapper {
   opacity: 1;
 }
+
+/* =========================
+   ADD COLUMN
+========================= */
 
 .add-column {
   min-width: 260px;
@@ -153,7 +243,7 @@
   border: none;
   border-radius: 10px;
 
-  color: #9ca3af;
+  color: var(--muted);
   font-size: 14px;
 
   display: flex;
@@ -162,261 +252,35 @@
   padding: 0 12px;
 
   cursor: pointer;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-  }
 }
 
-.add-column-form {
-  background: #1c1d20;
-  padding: 10px;
-  border-radius: 12px;
-
-  input {
-    width: 100%;
-    padding: 8px 10px;
-
-    background: #242528;
-    border: 1px solid #2f3035;
-    border-radius: 8px;
-
-    color: #ffffff;
-    outline: none;
-  }
-
-  .actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-
-    button {
-      font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-    }
-
-    button:first-child {
-      background: #6366f1;
-      color: #ffffff;
-    }
-
-    button:last-child {
-      background: transparent;
-      color: #9ca3af;
-    }
-  }
+.add-column-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
 }
-
-.column-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.delete-column {
-  background: transparent;
-  border: none;
-
-  color: #9ca3af;
-  font-size: 14px;
-
-  cursor: pointer;
-  opacity: 0;
-
-  padding: 4px;
-  border-radius: 6px;
-
-  transition:
-    opacity 0.15s ease,
-    background 0.15s ease,
-    color 0.15s ease;
-
-  &:hover {
-    background: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
-  }
-}
-
-.column:hover .delete-column {
-  opacity: 1;
-}
-
-/* KANBAN CARD */
-.kanban-card {
-  position: relative;
-  padding-right: 24px; 
-}
-
-/* DELETE BUTTON (CARD + COLUMN) */
-.delete-card {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-
-  width: 22px;
-  height: 22px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: transparent;
-  border: none;
-
-  color: #9ca3af; 
-  font-size: 12px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  opacity: 0;
-  transform: scale(0.9);
-
-  border-radius: 6px;
-
-  transition:
-    opacity 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease;
-}
-
-/* SHOW ON HOVER*/
-.kanban-card:hover .delete-card,
-.column-header:hover .delete-column {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* HOVER EFFECT*/
-.delete-card:hover,
-.delete-column:hover {
-  background: rgba(239, 68, 68, 0.15); // soft red
-  color: #ef4444;
-}
-
-/* ACTIVE / CLICK FEEDBACK */
-.delete-card:active,
-.delete-column:active {
-  transform: scale(0.95);
-}
-
-.col-title-con {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.kanban-card {
-  background: #242528;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  cursor: grab;
-}
-
-.card-content {
-  font-size: 20px;
-  padding: 0px;
-  color: #e5e7eb;
-  margin-bottom: 6px;
-}
-
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #9ca3af;
-}
-
-.card-user {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 6px;
-}
-
-.card-user {
-  font-size: 11px;
-  color: #9ca3af;
-}
-
-.card-date {
-  font-size: 15px;
-  color: #facc15; // yellow text
-  // background-color: rgba(250, 204, 21, 0.15);
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-weight: 500;
-  white-space: nowrap;
-  border: 1px solid #facc15;
-}
-
-.create-card {
-  background: #18191a;
-  color: rgb(148, 146, 146);
-  border: none;
-  width: 100px;
-  opacity: 0;
-}
-
-.column:hover .create-card {
-opacity: 1;
-}
-
-.empty-drop-zone {
-  border: 2px dashed #3a3b3f;
-  border-radius: 6px;
-  padding: 20px;
-  text-align: center;
-  color: #9ca3af;
-  font-size: 13px;
-  margin-bottom: 10px;
-}
-
-.empty-drop-zone:hover {
-  background-color: rgba(102, 157, 241, 0.08);
-  border-color: #669df1;
-}
-
-.end-drop-zone {
-  height: 20px;
-}
-
-
 
 /* =========================
    ADD CARD FORM
-   ========================= */
+========================= */
 
 .add-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background-color: #1f2023;
+
+  background: var(--surface);
   padding: 10px;
   border-radius: 6px;
   margin-bottom: 10px;
 }
 
-/* TEXTAREA */
 .add-card textarea {
-  background-color: #242528;
-  border: 1px solid #3a3b3f;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 8px 10px;
-  color: #e5e7eb;
+  color: var(--text);
   font-size: 13px;
   resize: none;
   min-height: 60px;
@@ -424,18 +288,17 @@ opacity: 1;
 }
 
 .add-card textarea::placeholder {
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 .add-card textarea:focus {
-  border-color: #669df1;
+  border-color: var(--primary);
   box-shadow: 0 0 0 1px rgba(102, 157, 241, 0.35);
 }
 
-/* ADD BUTTON */
 .add-card button {
   align-self: flex-end;
-  background-color: #669df1;
+  background: var(--primary);
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -443,44 +306,50 @@ opacity: 1;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s ease;
 }
 
 .add-card button:hover {
-  background-color: #4f8df0;
+  opacity: 0.9;
 }
 
-.add-card button:active {
-  transform: translateY(1px);
-}
-
-
-/* =========================
-   CANCEL (X) BUTTON
-   ========================= */
-
-.add-card {
-  position: relative;
-}
-
-/* X button */
+/* CANCEL (X) */
 .cancel-add {
   position: absolute;
   top: 6px;
   right: 6px;
-
   background: transparent;
   border: none;
-  color: #9ca3af;
+  color: var(--muted);
   font-size: 12px;
   cursor: pointer;
-
   padding: 4px;
-  line-height: 1;
 }
 
 .cancel-add:hover {
-  color: #e5e7eb;
-  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 4px;
+}
+
+/* =========================
+   EMPTY DROP ZONE
+========================= */
+
+.empty-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.empty-drop-zone:hover {
+  background: rgba(102, 157, 241, 0.08);
+  border-color: var(--primary);
+}
+
+.end-drop-zone {
+  height: 20px;
 }

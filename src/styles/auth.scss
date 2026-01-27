@@ -1,73 +1,103 @@
-/* FULL PAGE CENTER */
+@import "_colors";
+
+/* =========================
+   FULL PAGE CENTER
+========================= */
+
 .auth-page {
   min-height: 100vh;
-  background: #0f1012;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* AUTH CARD */
+/* =========================
+   AUTH CARD
+========================= */
+
 .auth-card {
   width: 360px;
-  background: #18191a;
+  background: var(--surface);
   padding: 32px;
   border-radius: 10px;
+
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px #2a2b2e;
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px var(--border);
 
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* TITLE */
+/* =========================
+   TITLE
+========================= */
+
 .auth-card h2 {
   margin: 0 0 10px;
-  color: #e6e6e6;
+  color: var(--text);
   font-size: 22px;
   text-align: center;
 }
 
-/* INPUT */
+/* =========================
+   INPUT
+========================= */
+
 .auth-card input {
   width: 100%;
   padding: 10px 12px;
-  background: #242528;
-  border: 1px solid #2f3033;
+
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  color: #e6e6e6;
+
+  color: var(--text);
   font-size: 14px;
   outline: none;
-  transition: border 0.2s, box-shadow 0.2s;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .auth-card input::placeholder {
-  color: #9a9a9a;
+  color: var(--muted);
 }
 
 .auth-card input:focus {
-  border-color: #669df1;
+  border-color: var(--primary);
   box-shadow: 0 0 0 2px rgba(102, 157, 241, 0.25);
 }
 
-/* BUTTON */
+/* =========================
+   BUTTON
+========================= */
+
 .auth-card button {
   margin-top: 10px;
   padding: 10px;
-  background: #669df1;
-  color: #0f1012;
+
+  background: var(--primary);
+  color: #ffffff;
+
   border: none;
   border-radius: 6px;
+
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 
 .auth-card button:hover {
-  background: #7aa9f5;
+  opacity: 0.9;
 }
 
 .auth-card button:active {
