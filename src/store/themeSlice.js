@@ -1,12 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = {
-  mode: "dark", // 👈 your current default
-};
-
 const themeSlice = createSlice({
   name: "theme",
-  initialState,
+  initialState: {
+    mode: "dark",
+  },
   reducers: {
     toggleTheme: (state) => {
       state.mode = state.mode === "dark" ? "light" : "dark";

@@ -1,4 +1,4 @@
-import React, { use } from "react";
+import React, { use, useEffect ,useState ,  useRef} from "react";
 import { FiGrid } from "react-icons/fi";
 import { GoSidebarCollapse, GoSidebarExpand } from "react-icons/go";
 import { FiPlus } from "react-icons/fi";
@@ -36,6 +36,20 @@ const Navbar = () => {
       throw error;
     }
   };
+
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const dispatchtheme = useDispatch();
   const theme = useSelector((state) => state.theme.mode);
@@ -85,15 +99,37 @@ const Navbar = () => {
           <li>
             <IoMdHelpCircleOutline />
           </li>
-          <li onClick={handleLogout}>
+          <li>
             <LuSettings />
           </li>
-          {/* <li>
-            <ProfileMenu />
-          </li> */}
-          <button onClick={() => dispatchtheme(toggleTheme())}>
-            {theme === "dark" ? <CiSun /> : <FaMoon /> }
-          </button>
+          <div className="theme-wrapper" ref={dropdownRef}>
+            {/* BUTTON */}
+            <button
+              className="profile-theme"
+              onClick={() => setOpen((p) => !p)}
+            >
+              {theme === "dark" ? <CiSun /> : <FaMoon />}
+            </button>
+
+            {/* DROPDOWN */}
+            {open && (
+              <div className="theme-dropdown">
+                <div 
+                className="drop-down-option"
+                onClick={handleLogout}
+                >
+                 Logout
+                </div>
+
+                <div
+                className="drop-down-option"
+                  onClick={() => dispatchtheme(toggleTheme())}
+                >
+                 {theme === "dark" ? <CiSun /> : <FaMoon />} Toggle theme
+                </div>
+              </div>
+            )}
+          </div>
         </ul>
       </div>
       <div

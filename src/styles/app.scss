@@ -172,8 +172,6 @@ button {
     align-items: center;
     gap: 15px;
     width: 60%;
-    height: 100%;
-
     input {
       width: 70%;
       height: 40%;
@@ -315,7 +313,9 @@ button {
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.2s, transform 0.1s;
+  transition:
+    background 0.2s,
+    transform 0.1s;
 }
 
 .auth-card button:hover {
@@ -341,7 +341,9 @@ button {
   overflow: hidden;
   color: var(--text);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-3px);
@@ -424,3 +426,83 @@ button {
   background: #dc2626;
 }
 
+.profile-theme {
+  font-size: 25px;
+  background-color: #ff000000;
+  display: flex;
+  align-items: center;
+  color: white;
+  border: none;
+}
+
+/* =========================
+   THEME DROPDOWN
+========================= */
+
+.theme-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-theme {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--card-text);
+  padding: 6px;
+  border-radius: 6px;
+
+  &:hover {
+    background: var(--card-hover);
+  }
+}
+
+.theme-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+
+  min-width: 140px;
+  padding: 6px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+}
+
+.theme-item {
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--card-text);
+  border-radius: 6px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background: var(--card-hover);
+  }
+
+  &.active {
+    background: rgba(102, 157, 241, 0.15);
+    color: #669df1;
+  }
+}
+
+.drop-down-option{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+.theme-dropdown{
+  display: flex;
+  flex-direction: column;
+}
