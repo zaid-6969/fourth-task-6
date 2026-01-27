@@ -16,6 +16,7 @@ import Tabination from "../components/Tabination";
 
 import { LuPencil } from "react-icons/lu";
 import ProjectAssignmentTable from "../components/ProjectAssignedProjectsTable";
+import '../styles/Admin.scss'
 
 const AdminPage = () => {
   const [projectName, setProjectName] = useState("");
