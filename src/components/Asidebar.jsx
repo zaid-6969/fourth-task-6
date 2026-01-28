@@ -20,7 +20,7 @@ import { useSelector } from "react-redux";
 import { collection, onSnapshot, doc, getDoc } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { db } from "../firebase/firebase";
-
+import style from "../styles/btn.module.scss";
 import StarredPopup from "../components/StarredPopup";
 
 const Asidebar = () => {
@@ -46,9 +46,7 @@ const Asidebar = () => {
     const fetchRole = async () => {
       if (!currentUser) return;
 
-      const snap = await getDoc(
-        doc(db, "users", currentUser.uid)
-      );
+      const snap = await getDoc(doc(db, "users", currentUser.uid));
 
       if (snap.exists()) {
         setRole(snap.data().role); // admin | user
@@ -84,8 +82,8 @@ const Asidebar = () => {
     } else {
       setFilteredProjects(
         projects.filter((project) =>
-          project.assignedUserIds?.includes(currentUser.uid)
-        )
+          project.assignedUserIds?.includes(currentUser.uid),
+        ),
       );
     }
   }, [projects, role, currentUser]);
@@ -114,14 +112,22 @@ const Asidebar = () => {
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () =>
-      document.removeEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showStarred]);
 
   const asideMenu = [
     { icon: <IoPersonCircleOutline />, label: "For you", path: "/homeuser" },
-    { icon: <IoMdTime />, label: "Recent", path: "/recent" },
-    { icon: <IoIosStarOutline />, label: "Starred" },
+    {
+      icon: <IoMdTime />,
+      label: "Recent",
+      path: "/recent",
+      label2: <IoChevronForward />,
+    },
+    {
+      icon: <IoIosStarOutline />,
+      label: "Starred",
+      label2: <IoChevronForward />,
+    },
     { icon: <RiApps2AddLine />, label: "Apps", path: "/apps" },
     { icon: <IoReorderTwoSharp />, label: "Plans", path: "/plans" },
     { icon: <SiSaturn />, label: "Spaces", path: "/spaces" },
@@ -147,9 +153,11 @@ const Asidebar = () => {
                 ref={starredRef}
                 onClick={() => setShowStarred((p) => !p)}
               >
-                <span>{item.icon}</span>
-                <p>{item.label}</p>
-
+                <div className={style["aside-list-items-first"]}>
+                  <span>{item.icon}</span>
+                  <p>{item.label}</p>
+                </div>
+                 <div>{item.label2}</div>
                 {showStarred && (
                   <StarredPopup onClose={() => setShowStarred(false)} />
                 )}
@@ -184,9 +192,7 @@ const Asidebar = () => {
                               ? "aside-project-active"
                               : ""
                           }`}
-                          onClick={() =>
-                            navigate(`/spaces/${project.id}`)
-                          }
+                          onClick={() => navigate(`/spaces/${project.id}`)}
                         >
                           <span className="project-dot" />
                           {project.name}
@@ -203,8 +209,11 @@ const Asidebar = () => {
                   isActive ? "aside-link active" : "aside-link"
                 }
               >
-                <span>{item.icon}</span>
-                <p>{item.label}</p>
+                <div className={style["aside-list-items-first"]}>
+                  <span>{item.icon}</span>
+                  <p>{item.label}</p>
+                </div>
+                <div>{item.label2}</div>
               </NavLink>
             )}
           </li>

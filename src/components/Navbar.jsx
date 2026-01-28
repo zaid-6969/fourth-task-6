@@ -18,7 +18,7 @@ import ProfileMenu from "../auth/LogOutreal";
 import { toggleTheme } from "../store/themeSlice";
 import { CiSun } from "react-icons/ci";
 import { FaMoon } from "react-icons/fa";
-
+import style from '../styles/btn.module.scss'
 const Navbar = () => {
   const dispatch = useDispatch();
   const showBox = useSelector((state) => state.ui.showBox);
@@ -113,21 +113,21 @@ const Navbar = () => {
 
             {/* DROPDOWN */}
             {open && (
-              <div className="theme-dropdown">
+              <section className="theme-dropdown">
                 <div 
-                className="drop-down-option"
+                className={style["drop-down-option"]}
                 onClick={handleLogout}
                 >
                  Logout
                 </div>
 
                 <div
-                className="drop-down-option"
+                className={style["drop-down-option"]}
                   onClick={() => dispatchtheme(toggleTheme())}
                 >
                  {theme === "dark" ? <CiSun /> : <FaMoon />} Toggle theme
                 </div>
-              </div>
+              </section>
             )}
           </div>
         </ul>

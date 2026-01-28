@@ -496,13 +496,12 @@ button {
   }
 }
 
-.drop-down-option{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-}
-
 .theme-dropdown{
   display: flex;
   flex-direction: column;
+}
+
+
+.drop-down-option{
+  width: 100%;
 }

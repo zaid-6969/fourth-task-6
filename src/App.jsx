@@ -57,6 +57,7 @@ import UsersPage from "./pages/UsersPage";
 import SpacesList from "./pages/SpacesList";
 import Spaces from "./pages/Spaces";
 import Star from "./pages/Star";
+import Creationmodule from "./components/Creationmodule";
 
 const App = () => {
   const theme = useSelector((state) => state.theme.mode);
@@ -65,59 +66,69 @@ const App = () => {
     document.body.setAttribute("data-theme", theme);
   }, [theme]);
 
+  const showModule = useSelector((state) => state.module.showModule);
   return (
-    <Routes>
-      <Route path="/" element={<Login />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+    <>
+      {/* MODULE */}
+      <div
+        style={{ display: showModule ? "flex" : "none" }}
+        className="creation-module"
+      >
+        <Creationmodule />
+      </div>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-      <Route element={<MainLayout />}>
-        <Route
-          path="/admin"
-          element={
-            <AdminRoute>
-              <AdminPage />
-            </AdminRoute>
-          }
-        />
+        <Route element={<MainLayout />}>
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
 
-        <Route
-          path="/homeuser"
-          element={
-            <ProtectedRoute>
-              <UsersPage />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/homeuser"
+            element={
+              <ProtectedRoute>
+                <UsersPage />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/spaces"
-          element={
-            <ProtectedRoute>
-              <SpacesList />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/spaces"
+            element={
+              <ProtectedRoute>
+                <SpacesList />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/spaces/:projectId"
-          element={
-            <ProtectedRoute>
-              <Spaces />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/spaces/:projectId"
+            element={
+              <ProtectedRoute>
+                <Spaces />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/*"
-          element={
-            <ProtectedRoute>
-              <Star />
-            </ProtectedRoute>
-          }
-        />
-      </Route>
-    </Routes>
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <Star />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+      </Routes>
+    </>
   );
 };
 

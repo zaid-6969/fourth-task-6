@@ -10,7 +10,7 @@
 ========================= */
 
 .aside-container {
-  width: 260px; /* original width */
+  width: 287px;
   height: 100vh;
   background: var(--bg); /* ✅ #1d1f23 */
   border-right: 1px solid var(--border);
@@ -20,7 +20,7 @@
 
 /* OPEN = NORMAL JIRA SIDEBAR */
 .aside-container.open {
-  width: 260px;
+  width: 287px;
 }
 
 /* COLLAPSED = NO SPACE TAKEN */
@@ -34,7 +34,7 @@
 ========================= */
 
 .aside-container.collapsed:hover {
-  width: 260px;
+  width: 287px;
   position: fixed;
   left: 0;
   top: 45px;
@@ -54,21 +54,21 @@
   background: transparent;
 }
 
-/* =========================
-   MENU
-========================= */
+/* MENU */
 
 .aside-menu {
   @include reset();
   width: 260px;
   list-style: none;
   padding: 12px;
+  font-size: 18px;
 }
 
 .aside-item {
   display: flex;
   flex-direction: column;
-  width: 75%;
+  width: 83%;
+  justify-content: center;
 }
 
 /* MAIN LINK */
@@ -76,13 +76,14 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
-  font-size: 14px;
+  padding: 5px 10px;
+  font-size: 18px;
   color: var(--muted);
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
   position: relative;
+  justify-content: space-between;
 
   &:hover {
     background: rgba(255, 255, 255, 0.05);
