@@ -1,37 +1,32 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-const Tabination = ({ tabs = [] }) => {
-  const [activeTab, setActiveTab] = useState(tabs[0]?.id);
+const Tabination = ({ tabs, defaultActiveTab }) => {
+  const [activeTab, setActiveTab] = useState(defaultActiveTab || tabs[0]?.id);
 
-  if (!tabs.length) {
-    return null; 
-  }
-  const activeContent = tabs.find(
-    (tab) => tab.id === activeTab
-  )?.content;
-
-  
+  /* 🔥 Sync when defaultActiveTab changes */
+  useEffect(() => {
+    if (defaultActiveTab) {
+      setActiveTab(defaultActiveTab);
+    }
+  }, [defaultActiveTab]);
 
   return (
     <>
       <div className="tabs">
         {tabs.map((tab) => (
-          <div  className={`tab ${activeTab === tab.id ? "active" : ""}`}  key={tab.id}>
-            <span>{tab.icon}</span>
           <button
-            className={`tabss `}
+            key={tab.id}
+            className={`tab ${activeTab === tab.id ? "active" : ""}`}
             onClick={() => setActiveTab(tab.id)}
           >
+            {tab.icon && <span className="tab-icon">{tab.icon}</span>}
             {tab.label}
           </button>
-          </div>
         ))}
       </div>
-      <div  className="hr"></div>
-
-
+      <div className="hr"></div>
       <div className="tab-content">
-        {activeContent}
+        {tabs.find((t) => t.id === activeTab)?.content}
       </div>
     </>
   );

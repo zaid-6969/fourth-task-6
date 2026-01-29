@@ -5,14 +5,7 @@ import { FiPlus } from "react-icons/fi";
 
 import { useDispatch, useSelector } from "react-redux";
 import { setColumns } from "../store/kanbanSlice";
-import {
-  doc,
-  onSnapshot,
-  setDoc,
-  getDoc,
-  collection,
-  getDocs,
-} from "firebase/firestore";
+import { doc, onSnapshot, setDoc, getDoc } from "firebase/firestore";
 import { db } from "../firebase/firebase";
 import { useAuth } from "../auth/AuthProvider";
 
@@ -22,22 +15,18 @@ const DEFAULT_COLUMNS = [
   { id: "done", title: "Done", items: [] },
 ];
 
-const KanbanBoard = ({ projectId }) => {
+const Kanban = ({ projectId, projectName }) => {
   const dispatch = useDispatch();
-  const { user, role, loading } = useAuth();
-
-  const isAdmin = role === "admin"; // still useful for other logic
+  const { user, loading } = useAuth();
 
   const rawColumns = useSelector((state) => state.kanban.columns);
   const columns = rawColumns.length ? rawColumns : DEFAULT_COLUMNS;
 
-  const [users, setUsers] = useState([]);
   const [showColumnInput, setShowColumnInput] = useState(false);
   const [columnTitle, setColumnTitle] = useState("");
 
   const loaded = useRef(false);
 
-  /* ⛔ WAIT FOR AUTH */
   if (loading) return null;
 
   /* 🔥 ENSURE BOARD EXISTS */
@@ -81,61 +70,26 @@ const KanbanBoard = ({ projectId }) => {
     setDoc(ref, { columns }, { merge: true });
   }, [columns, projectId]);
 
-  /* 🔥 LOAD USERS (ADMIN ONLY) */
-  useEffect(() => {
-    if (!isAdmin) return;
-
-    const loadUsers = async () => {
-      const snap = await getDocs(collection(db, "users"));
-      setUsers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
-    };
-
-    loadUsers();
-  }, [isAdmin]);
-
-/* ➕ ADD CARD */
-const addCard = (columnId, content, assignedTo) => {
-  dispatch(
-    setColumns(
-      columns.map((col) =>
-        col.id === columnId
-          ? {
-              ...col,
-              items: [
-                ...col.items,
-                {
-                  id: Date.now().toString(),
-                  content,
-                  assignedTo: assignedTo || null,
-
-                  // 🔥 REQUIRED FOR TABLE
-                  columnId,
-                  columnTitle: col.title,
-
-                  createdBy: user.uid,
-                  createdByName: user.displayName || user.email,
-                  createdAt: new Date().toISOString(),
-                },
-              ],
-            }
-          : col
-      )
-    )
-  );
-};
-
-
-  /* ✏️ RENAME CARD */
-  const renameCard = (columnId, cardId, text) => {
+  /* ➕ ADD CARD */
+  const addCard = (columnId, content) => {
     dispatch(
       setColumns(
         columns.map((col) =>
           col.id === columnId
             ? {
                 ...col,
-                items: col.items.map((i) =>
-                  i.id === cardId ? { ...i, content: text } : i
-                ),
+                items: [
+                  ...col.items,
+                  {
+                    id: Date.now().toString(),
+                    content,
+                    columnId,
+                    columnTitle: col.title,
+                    createdBy: user.uid,
+                    createdByName: user.displayName || user.email,
+                    createdAt: new Date().toISOString(),
+                  },
+                ],
               }
             : col
         )
@@ -143,30 +97,21 @@ const addCard = (columnId, content, assignedTo) => {
     );
   };
 
-  /* ✏️ RENAME COLUMN */
-  const renameColumn = (columnId, title) => {
-    dispatch(
-      setColumns(
-        columns.map((col) =>
-          col.id === columnId ? { ...col, title } : col
-        )
-      )
-    );
-  };
-
-  /* 🗑 DELETE COLUMN */
-  const deleteColumn = (columnId) => {
-    dispatch(setColumns(columns.filter((c) => c.id !== columnId)));
-  };
-
   /* 🟦 MOVE CARD */
   const moveCard = (fromCol, toCol, card, fromIndex, toIndex) => {
     const updated = structuredClone(columns);
+
     const source = updated.find((c) => c.id === fromCol);
     const target = updated.find((c) => c.id === toCol);
 
+    if (!source || !target) return;
+
     source.items.splice(fromIndex, 1);
-    target.items.splice(toIndex, 0, card);
+    target.items.splice(toIndex, 0, {
+      ...card,
+      columnId: target.id,
+      columnTitle: target.title,
+    });
 
     dispatch(setColumns(updated));
   };
@@ -189,16 +134,11 @@ const addCard = (columnId, content, assignedTo) => {
           moveCard={moveCard}
           moveColumn={moveColumn}
           addCard={addCard}
-          renameCard={renameCard}
-          renameColumn={renameColumn}
-          deleteColumn={deleteColumn}
-          users={users}
-          isAdmin={isAdmin}
-          currentUser={user}
+          projectName={projectName}
         />
       ))}
 
-      {/* ✅ ANYONE CAN ADD COLUMN */}
+      {/* ➕ ADD COLUMN */}
       <div className="add-column">
         {showColumnInput ? (
           <div className="add-column-form">
@@ -206,7 +146,6 @@ const addCard = (columnId, content, assignedTo) => {
               value={columnTitle}
               onChange={(e) => setColumnTitle(e.target.value)}
               autoFocus
-              placeholder="Column name"
             />
             <button
               onClick={() => {
@@ -214,18 +153,14 @@ const addCard = (columnId, content, assignedTo) => {
                 dispatch(
                   setColumns([
                     ...columns,
-                    {
-                      id: Date.now().toString(),
-                      title: columnTitle,
-                      items: [],
-                    },
+                    { id: Date.now().toString(), title: columnTitle, items: [] },
                   ])
                 );
                 setColumnTitle("");
                 setShowColumnInput(false);
               }}
             >
-              Add column
+              Add
             </button>
           </div>
         ) : (
@@ -238,4 +173,4 @@ const addCard = (columnId, content, assignedTo) => {
   );
 };
 
-export default KanbanBoard;
+export default Kanban;

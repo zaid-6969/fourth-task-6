@@ -7,8 +7,18 @@
 .kanban-board {
   display: flex;
   gap: 15px;
-  width: 100vw;
+  width: 80vw;
   min-height: 75vh;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  /* 🔥 Jira-like smoothness */
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity; /* soft snapping */
+  -webkit-overflow-scrolling: touch; /* momentum on touchpads */
+
+  padding-bottom: 8px;
 }
 
 .landing {
@@ -18,17 +28,35 @@
   padding: 15px;
 }
 
+.kanban-board::-webkit-scrollbar {
+  height: 10px;
+}
+
+.kanban-board::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.kanban-board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 /* =========================
    COLUMN
 ========================= */
 
 .column {
-  width: 25%;
+  min-width: 300px;
+  max-width: 300px;
+  flex-shrink: 0;
+
+  // height: 100%;         /* 🔥 important */
+  // max-height: 75vh;     /* 🔥 match board height */
+
   background: var(--surface);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
-  max-height: 70vh;
   gap: 10px;
   border: 1px solid var(--border);
 }
@@ -51,19 +79,23 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-height: 88%;
+
+  flex: 1; /* 🔥 take remaining height */
+  overflow-y: auto; /* 🔥 vertical scroll */
+  scroll-behavior: smooth; /* 🔥 smooth card scroll */
 }
 
-.column-items::-webkit-scrollbar {
+/* SCROLLBAR (COLUMN) */
+.column-scroll::-webkit-scrollbar {
   width: 6px;
 }
 
-.column-items::-webkit-scrollbar-thumb {
+.column-scroll::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 10px;
 }
 
-.column-items::-webkit-scrollbar-track {
+.column-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
@@ -206,7 +238,6 @@
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
-
   display: flex;
   align-items: center;
   gap: 6px;
@@ -232,7 +263,7 @@
 ========================= */
 
 .add-column {
-  min-width: 260px;
+  min-width: 100px;
 }
 
 .add-column-btn {
@@ -329,6 +360,24 @@
   color: var(--text);
   background: rgba(255, 255, 255, 0.08);
   border-radius: 4px;
+}
+
+.create-card {
+  background-color: #242528;
+  width: 100%;
+  border: 0px;
+  display: flex;
+  padding: 10px;
+  /* justify-content: center; */
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transition: ease-out;
+  gap: 5px;
+}
+
+.column:hover .create-card {
+  opacity: 1;
 }
 
 /* =========================

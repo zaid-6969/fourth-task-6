@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase/firebase";
 
-import image from "../assets/image/jira.jpg";
 import "../styles/User.scss";
 
 import { GiThreeFriends } from "react-icons/gi";
@@ -14,14 +13,14 @@ import { TiArrowMaximise } from "react-icons/ti";
 
 import Tabination from "../components/Tabination";
 import Kanban from "../components/Kanban";
-import ProjectWorkTable from "../components/ProjectWorkTable"; // ✅ FIX
+import ProjectWorkTable from "../components/ProjectWorkTable";
 
 import { TbWorld } from "react-icons/tb";
 import { LiaThListSolid } from "react-icons/lia";
 import { CiViewColumn } from "react-icons/ci";
 
 const Spaces = () => {
-  const { projectId } = useParams(); // ✅ single source of truth
+  const { projectId } = useParams();
   const [project, setProject] = useState(null);
 
   useEffect(() => {
@@ -50,13 +49,13 @@ const Spaces = () => {
       id: "List",
       label: "List",
       icon: <LiaThListSolid />,
-      content: <ProjectWorkTable projectId={projectId} />, // ✅ FIX
+      content: <ProjectWorkTable projectId={projectId} />,
     },
     {
       id: "Board",
       label: "Board",
       icon: <CiViewColumn />,
-      content: <Kanban projectId={projectId} />, // ✅ already correct
+      content: <Kanban projectId={projectId} projectName={project.name} />,
     },
   ];
 
@@ -68,18 +67,29 @@ const Spaces = () => {
         <div className="topic-spaces">
           <div className="spaces-first-icon">
             <h3>{project.name}</h3>
-            <span><GiThreeFriends /></span>
-            <span><BsThreeDots /></span>
+            <span>
+              <GiThreeFriends />
+            </span>
+            <span>
+              <BsThreeDots />
+            </span>
           </div>
 
           <div className="spaces-second-icon">
-            <span><FiShare2 /></span>
-            <span><AiOutlineThunderbolt /></span>
-            <span><TiArrowMaximise /></span>
+            <span>
+              <FiShare2 />
+            </span>
+            <span>
+              <AiOutlineThunderbolt />
+            </span>
+            <span>
+              <TiArrowMaximise />
+            </span>
           </div>
         </div>
 
-        <Tabination tabs={tabs} />
+        {/* 🔥 Board tab opens by default */}
+        <Tabination tabs={tabs} defaultActiveTab="Board" />
       </div>
     </div>
   );

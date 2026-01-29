@@ -84,7 +84,7 @@
 .tab-content {
   width: 100%;
   overflow: scroll;
-
+  height: 70vh;
   scrollbar-width: thin;
   scrollbar-color: #6b6b6b transparent;
 
@@ -201,7 +201,7 @@
 .create-task {
   position: fixed;
   width: 50%;
-  top: 25%;
+  top: 50%;
   right: 25%;
   background-color: var(--card-bg);
   padding: 50px;

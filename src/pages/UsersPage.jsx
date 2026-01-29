@@ -12,43 +12,41 @@ import ProjectWorkTable from "../components/ProjectWorkTable";
 import { useAuth } from "../auth/AuthProvider";
 import ProjectAssignmentTable from "../components/ProjectAssignedProjectsTable";
 import StarredProjectsTable from "../components/StarredProjectsTable";
+import { useNavigate, useLocation } from "react-router-dom";
+import TextEditor from "../components/TextEditor";
 
 const UsersPage = () => {
   const showModule = useSelector((state) => state.module.showModule);
-  const { role } = useAuth(); // role = "admin" | "user"
+  const { role } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isInSpace = location.pathname.startsWith("/spaces/");
 
   const [projects, setProjects] = useState([]);
-
+  const [summary, setSummary] = useState("");
   useEffect(() => {
     const fetchProjects = async () => {
-      try {
-        const auth = getAuth();
-        const currentUser = auth.currentUser;
+      const auth = getAuth();
+      const currentUser = auth.currentUser;
+      if (!currentUser) return;
 
-        if (!currentUser) return;
+      const q = query(
+        collection(db, "projects"),
+        where("assignedUserIds", "array-contains", currentUser.uid)
+      );
 
-        const q = query(
-          collection(db, "projects"),
-          where("assignedUserIds", "array-contains", currentUser.uid),
-        );
+      const snapshot = await getDocs(q);
+      const projectList = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
 
-        const snapshot = await getDocs(q);
-
-        const projectList = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-
-        setProjects(projectList);
-      } catch (error) {
-        console.error("Error fetching projects:", error);
-      }
+      setProjects(projectList);
     };
 
     fetchProjects();
   }, []);
-
-  const [selectedProject, setSelectedProject] = useState(null);
 
   const tabs = [
     {
@@ -69,75 +67,69 @@ const UsersPage = () => {
     {
       id: "Assigned to me",
       label: "Assigned to me",
-      content: <WorkedOnTable project={selectedProject} />,
+      content: <WorkedOnTable />,
     },
     {
       id: "Starred",
       label: "Starred",
-      content:  <StarredProjectsTable/> ,
+      content: <StarredProjectsTable />,
     },
     {
       id: "Boards",
       label: "Boards",
-      content: (
-        <div>
-          <h2>📋 Boards</h2>
-        </div>
-      ),
+      content: <h2>📋 Boards</h2>,
     },
   ];
 
   return (
     <>
       {/* MODULE */}
-      <div
-        style={{ display: showModule ? "flex" : "none" }}
-        className="creation-module"
-      >
-        <Creationmodule />
-      </div>
+      {showModule && (
+        <div className="creation-module">
+          <Creationmodule />
+          <TextEditor />
+        </div>
+      )}
 
-      <div className="landing-container">
-        <div className="landing">
-          <h2>For you</h2>
-          <div className="hr"></div>
+      {/* 🔥 HIDE DASHBOARD WHEN INSIDE SPACE */}
+      {!isInSpace && (
+        <div className="landing-container">
+          <div className="landing">
+            <h2>For you</h2>
+            <div className="hr"></div>
 
-          <div className="tabination-container">
-            <div>
-              <div className="tabination-topic">
-                <p>Recent spaces</p>
-                <p style={{ color: "#669df1" }}>View all spaces</p>
+            <div className="tabination-container">
+              <div>
+                <div className="tabination-topic">
+                  <p>Recent spaces</p>
+                  <p style={{ color: "#669df1" }}>View all spaces</p>
+                </div>
+
+                {/* PROJECT CARDS */}
+                <div className="card-container">
+                  {projects.length === 0 && (
+                    <p>No projects assigned to you</p>
+                  )}
+
+                  {projects.map((project) => (
+                    <SupportCard
+                      key={project.id}
+                      onClick={() => navigate(`/spaces/${project.id}`)}
+                    >
+                      {project.name}
+                    </SupportCard>
+                  ))}
+                </div>
               </div>
 
-              {/* 🔹 PROJECT CARDS (ONLY ASSIGNED) */}
-              <div className="card-container">
-                {projects.length === 0 && <p>No projects assigned to you</p>}
-
-                {projects.map((project) => (
-                  <SupportCard
-                    key={project.id}
-                    onClick={() =>
-                      setSelectedProject({
-                        id: project.id,
-                        name: project.name,
-                      })
-                    }
-                  >
-                    {project.name}
-                  </SupportCard>
-                ))}
+              <div className="home-tabination">
+                <Tabination style={{ height: "45vh" }} tabs={tabs} />
+                <TextEditor  value={summary} onChange={setSummary}  />
               </div>
-            </div>
-            <div className="home-tabination ">
-              <Tabination
-                style={{ height: "45vh" }}
-                tabs={tabs}
-                selectedProject={selectedProject}
-              />
             </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 };
