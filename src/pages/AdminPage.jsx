@@ -1,253 +1,196 @@
 import { useEffect, useState } from "react";
-import { ImCross } from "react-icons/im";
-import { useDispatch } from "react-redux";
-import { toggleModule } from "../store/module";
-import "../styles/module.scss";
-
 import {
   collection,
   addDoc,
+  serverTimestamp,
   getDocs,
+  deleteDoc,
+  doc,
+  updateDoc,
 } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
 import { db } from "../firebase/firebase";
+import SupportCard from "../components/Card";
 
-const Creationmodule = () => {
-  const dispatch = useDispatch();
-  const auth = getAuth();
-  const currentUser = auth.currentUser;
-
-  /* ---------------- STATE ---------------- */
+const AdminPage = () => {
+  const [projectName, setProjectName] = useState("");
   const [projects, setProjects] = useState([]);
-  const [columns, setColumns] = useState([]);
   const [users, setUsers] = useState([]);
 
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedColumn, setSelectedColumn] = useState(null);
+  // ✅ MULTI USER
   const [selectedUsers, setSelectedUsers] = useState([]);
 
-  const [showProjectDropdown, setShowProjectDropdown] = useState(false);
-  const [showColumnDropdown, setShowColumnDropdown] = useState(false);
-  const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [title, setTitle] = useState("");
-  const [summary, setSummary] = useState("");
+  // 🔹 EDIT
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState("");
 
-  /* ---------------- DEFAULT ASSIGNEE ---------------- */
+  /* 🔹 FETCH USERS */
+  const fetchUsers = async () => {
+    const snap = await getDocs(collection(db, "users"));
+    const list = snap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    setUsers(list);
+  };
+
+  /* 🔹 FETCH PROJECTS */
+  const fetchProjects = async () => {
+    const snap = await getDocs(collection(db, "projects"));
+    const list = snap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    setProjects(list);
+  };
+
   useEffect(() => {
-    if (currentUser?.uid) {
-      setSelectedUsers([currentUser.uid]);
-    }
-  }, [currentUser]);
-
-  /* ---------------- FETCH USERS ---------------- */
-  useEffect(() => {
-    const fetchUsers = async () => {
-      const snap = await getDocs(collection(db, "users"));
-      setUsers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-    };
     fetchUsers();
-  }, []);
-
-  /* ---------------- FETCH PROJECTS ---------------- */
-  useEffect(() => {
-    const fetchProjects = async () => {
-      const snap = await getDocs(collection(db, "projects"));
-      setProjects(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-    };
     fetchProjects();
   }, []);
 
-  /* ---------------- FETCH COLUMNS (FIXED) ---------------- */
-  useEffect(() => {
-    if (!selectedProject) {
-      setColumns([]);
-      setSelectedColumn(null);
-      return;
+  /* 🔹 CREATE PROJECT WITH MULTIPLE USERS */
+  const handleCreateProject = async (e) => {
+    e.preventDefault();
+    if (!projectName || selectedUsers.length === 0) return;
+
+    const assignedUsers = users.filter((u) =>
+      selectedUsers.includes(u.id)
+    );
+
+    setLoading(true);
+    try {
+      await addDoc(collection(db, "projects"), {
+        name: projectName,
+
+        // ✅ MULTI USER DATA
+        assignedUserIds: assignedUsers.map((u) => u.id),
+        assignedUserNames: assignedUsers.map((u) => u.name),
+
+        createdAt: serverTimestamp(),
+      });
+
+      setProjectName("");
+      setSelectedUsers([]);
+      fetchProjects();
+    } catch (err) {
+      console.error(err);
     }
+    setLoading(false);
+  };
 
-    const fetchColumns = async () => {
-      const snap = await getDocs(
-        collection(db, "projects", selectedProject.id, "columns")
-      );
+  /* 🔹 DELETE */
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this project?")) return;
+    await deleteDoc(doc(db, "projects", id));
+    setProjects((prev) => prev.filter((p) => p.id !== id));
+  };
 
-      const cols = snap.docs.map(d => ({
-        id: d.id,
-        ...d.data(),
-      }));
+  /* 🔹 UPDATE NAME */
+  const handleUpdate = async (id) => {
+    if (!editName.trim()) return;
 
-      setColumns(cols);
-      setSelectedColumn(null); // reset when project changes
-    };
-
-    fetchColumns();
-  }, [selectedProject]);
-
-  /* ---------------- CREATE TICKET ---------------- */
-  const handleCreateTicket = async () => {
-    if (!title || !selectedProject || !selectedColumn) return;
-
-    await addDoc(collection(db, "tickets"), {
-      title,
-      summary,
-      projectId: selectedProject.id,
-      columnId: selectedColumn.id,
-      assignees: selectedUsers,
-      createdBy: currentUser?.uid || null,
-      createdAt: new Date(),
+    await updateDoc(doc(db, "projects", id), {
+      name: editName,
     });
 
-    dispatch(toggleModule());
+    setProjects((prev) =>
+      prev.map((p) =>
+        p.id === id ? { ...p, name: editName } : p
+      )
+    );
+
+    setEditingId(null);
+    setEditName("");
   };
 
   return (
-    <div className="create-task">
-      <button
-        className="close-btn"
-        onClick={() => dispatch(toggleModule())}
-      >
-        <ImCross />
-      </button>
+    <div style={{ padding: "20px" }}>
+      <h2>Admin – Create Project</h2>
 
-      <h1>Create Ticket</h1>
+      {/* CREATE */}
+      <form onSubmit={handleCreateProject}>
+        <input
+          type="text"
+          placeholder="Project name"
+          value={projectName}
+          onChange={(e) => setProjectName(e.target.value)}
+        />
 
-      {/* PROJECT */}
-      <div className="form-group">
-        <label>Project *</label>
-        <div className="user-dropdown">
-          <div
-            className="user-dropdown-trigger"
-            onClick={() => setShowProjectDropdown(p => !p)}
+        {/* ✅ MULTI SELECT */}
+        <select
+          multiple
+          value={selectedUsers}
+          onChange={(e) =>
+            setSelectedUsers(
+              Array.from(e.target.selectedOptions, (o) => o.value)
+            )
+          }
+          style={{ minHeight: "120px" }}
+        >
+          {users.map((u) => (
+            <option key={u.id} value={u.id}>
+              {u.name}
+            </option>
+          ))}
+        </select>
+
+        <button type="submit" disabled={loading}>
+          Create Project
+        </button>
+      </form>
+
+      {/* USERS LIST */}
+      <h3 style={{ marginTop: "30px" }}>All Users</h3>
+      {users.map((user) => (
+        <p key={user.id}>👤 {user.name || user.email}</p>
+      ))}
+
+      {/* PROJECTS */}
+      <h3 style={{ marginTop: "30px" }}>All Projects</h3>
+      <div className="card-container">
+        {projects.map((project) => (
+          <SupportCard
+            key={project.id}
+            showDelete
+            onDelete={() => handleDelete(project.id)}
           >
-            {selectedProject ? selectedProject.name : "Select project"}
-            <span className="arrow">▾</span>
-          </div>
+            {editingId === project.id ? (
+              <>
+                <input
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                />
+                <button onClick={() => handleUpdate(project.id)}>
+                  Save
+                </button>
+              </>
+            ) : (
+              <>
+                <h4>{project.name}</h4>
 
-          {showProjectDropdown && (
-            <div className="user-dropdown-menu">
-              {projects.map(p => (
-                <div
-                  key={p.id}
-                  className="user-option"
+                {/* ✅ MULTI USERS DISPLAY */}
+                <p>
+                  Assigned to:{" "}
+                  {project.assignedUserNames?.join(", ") || "—"}
+                </p>
+
+                <button
                   onClick={() => {
-                    setSelectedProject(p);
-                    setShowProjectDropdown(false);
+                    setEditingId(project.id);
+                    setEditName(project.name);
                   }}
                 >
-                  {p.name}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+                  Rename
+                </button>
+              </>
+            )}
+          </SupportCard>
+        ))}
       </div>
-
-      {/* COLUMN */}
-      <div className="form-group">
-        <label>Status *</label>
-        <div className="user-dropdown">
-          <div
-            className="user-dropdown-trigger"
-            onClick={() =>
-              selectedProject && setShowColumnDropdown(p => !p)
-            }
-          >
-            {selectedColumn
-              ? selectedColumn.name
-              : selectedProject
-              ? "Select column"
-              : "Select project first"}
-            <span className="arrow">▾</span>
-          </div>
-
-          {showColumnDropdown && (
-            <div className="user-dropdown-menu">
-              {columns.map(c => (
-                <div
-                  key={c.id}
-                  className="user-option"
-                  onClick={() => {
-                    setSelectedColumn(c);
-                    setShowColumnDropdown(false);
-                  }}
-                >
-                  {c.name}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* TITLE */}
-      <div className="form-group">
-        <label>Title *</label>
-        <input
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-        />
-      </div>
-
-      {/* ASSIGNEES */}
-      <div className="form-group">
-        <label>Assign</label>
-        <div className="user-dropdown">
-          <div
-            className="user-dropdown-trigger"
-            onClick={() => setShowUserDropdown(p => !p)}
-          >
-            {selectedUsers.length === 0
-              ? "Assign users"
-              : `${selectedUsers.length} user(s) selected`}
-            <span className="arrow">▾</span>
-          </div>
-
-          {showUserDropdown && (
-            <div className="user-dropdown-menu">
-              {users.map(u => {
-                const selected = selectedUsers.includes(u.id);
-                return (
-                  <div
-                    key={u.id}
-                    className={`user-option ${selected ? "selected" : ""}`}
-                    onClick={() =>
-                      setSelectedUsers(prev =>
-                        prev.includes(u.id)
-                          ? prev.filter(id => id !== u.id) // unassign
-                          : [...prev, u.id] // assign
-                      )
-                    }
-                  >
-                    <span className="user-name">
-                      {u.name || u.email}
-                    </span>
-                    {selected && <span className="check">✔</span>}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* SUMMARY */}
-      <div className="form-group">
-        <label>Summary</label>
-        <input
-          value={summary}
-          onChange={e => setSummary(e.target.value)}
-        />
-      </div>
-
-      <button
-        className="admin-btn primary"
-        disabled={!title || !selectedProject || !selectedColumn}
-        onClick={handleCreateTicket}
-      >
-        Create Ticket
-      </button>
     </div>
   );
 };
 
-export default Creationmodule;
+export default AdminPage;

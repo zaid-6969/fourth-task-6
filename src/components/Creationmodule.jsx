@@ -14,13 +14,15 @@ import {
 } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { db } from "../firebase/firebase";
-import style from '../styles/btn.module.scss'
+
+import style from "../styles/btn.module.scss";
+import TextEditor from "./TextEditor";
 
 const Creationmodule = () => {
   const dispatch = useDispatch();
   const user = getAuth().currentUser;
 
-  /* ================= LOCAL STATE ================= */
+  /* ================= STATE ================= */
   const [projects, setProjects] = useState([]);
   const [users, setUsers] = useState([]);
   const [columns, setColumns] = useState([]);
@@ -34,59 +36,47 @@ const Creationmodule = () => {
   const [showUserDropdown, setShowUserDropdown] = useState(false);
 
   const [title, setTitle] = useState("");
-  const [summary, setSummary] = useState("");
+  const [summary, setSummary] = useState(""); // HTML
+  const [description, setDescription] = useState(""); // HTML
+  const [dueDate, setDueDate] = useState("");
+  const [priority, setPriority] = useState("medium");
 
   /* ================= DEFAULT ASSIGNEE ================= */
   useEffect(() => {
     if (user?.uid) setSelectedUsers([user.uid]);
   }, [user]);
 
-  /* ================= FETCH USERS ================= */
+  /* ================= LOAD USERS ================= */
   useEffect(() => {
-    const fetchUsers = async () => {
+    const loadUsers = async () => {
       const snap = await getDocs(collection(db, "users"));
       setUsers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
     };
-    fetchUsers();
+    loadUsers();
   }, []);
 
-  /* ================= FETCH PROJECTS ================= */
+  /* ================= LOAD PROJECTS ================= */
   useEffect(() => {
-    const fetchProjects = async () => {
+    const loadProjects = async () => {
       const snap = await getDocs(collection(db, "projects"));
       setProjects(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
     };
-    fetchProjects();
+    loadProjects();
   }, []);
 
-  /* ================= LOAD COLUMNS WHEN PROJECT CHANGES ================= */
+  /* ================= LOAD COLUMNS ================= */
   useEffect(() => {
-    if (!selectedProject) {
-      setColumns([]);
-      setSelectedColumn(null);
-      return;
-    }
+    if (!selectedProject) return;
 
     const loadColumns = async () => {
-      const boardRef = doc(
-        db,
-        "projects",
-        selectedProject.id,
-        "kanban",
-        "board"
-      );
+      const ref = doc(db, "projects", selectedProject.id, "kanban", "board");
 
-      const snap = await getDoc(boardRef);
-      if (!snap.exists()) {
-        setColumns([]);
-        return;
-      }
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return;
 
       const board = snap.data();
-      const cols = Array.isArray(board.columns) ? board.columns : [];
-
-      setColumns(cols);
-      setSelectedColumn(cols[0] || null); // auto-select first column
+      setColumns(board.columns || []);
+      setSelectedColumn(board.columns?.[0] || null);
     };
 
     loadColumns();
@@ -96,26 +86,23 @@ const Creationmodule = () => {
   const handleCreateTicket = async () => {
     if (!title || !selectedProject || !selectedColumn) return;
 
-    // 1️⃣ Save ticket (history / table)
-    await addDoc(collection(db, "tickets"), {
+    // 1️⃣ CREATE TICKET (SOURCE OF TRUTH)
+    const ticketRef = await addDoc(collection(db, "tickets"), {
       title,
       summary,
+      description,
       projectId: selectedProject.id,
       columnId: selectedColumn.id,
       assignees: selectedUsers,
+      priority,
+      dueDate,
       createdBy: user.uid,
       createdByName: user.displayName || user.email,
       createdAt: new Date().toISOString(),
     });
 
-    // 2️⃣ Push card into Kanban board
-    const boardRef = doc(
-      db,
-      "projects",
-      selectedProject.id,
-      "kanban",
-      "board"
-    );
+    // 2️⃣ ADD KANBAN CARD (LIGHTWEIGHT)
+    const boardRef = doc(db, "projects", selectedProject.id, "kanban", "board");
 
     const snap = await getDoc(boardRef);
     if (!snap.exists()) return;
@@ -127,10 +114,15 @@ const Creationmodule = () => {
         ? {
             ...col,
             items: [
-              ...(Array.isArray(col.items) ? col.items : []),
+              ...(col.items || []),
               {
                 id: Date.now().toString(),
+                ticketId: ticketRef.id,
                 content: title,
+                summary, // ✅ ADD
+                description, // ✅ ADD
+                priority,
+                dueDate,
                 columnId: col.id,
                 columnTitle: col.title,
                 createdBy: user.uid,
@@ -139,7 +131,7 @@ const Creationmodule = () => {
               },
             ],
           }
-        : col
+        : col,
     );
 
     await setDoc(boardRef, { columns: updatedColumns }, { merge: true });
@@ -155,16 +147,15 @@ const Creationmodule = () => {
 
       <h1>Create Ticket</h1>
 
-      {/* ================= PROJECT ================= */}
+      {/* PROJECT */}
       <div className="form-group">
         <label>Project *</label>
-
         <div className="user-dropdown">
           <div
             className={style["user-dropdown-trigger"]}
             onClick={() => setShowProjectDropdown((p) => !p)}
           >
-            {selectedProject ? selectedProject.name : "Select project"}
+            {selectedProject?.name || "Select project"}
             <span className="arrow">▾</span>
           </div>
 
@@ -175,8 +166,7 @@ const Creationmodule = () => {
                   key={p.id}
                   className="user-option"
                   onClick={() => {
-                    // 🔥 force new reference
-                    setSelectedProject({ ...p });
+                    setSelectedProject(p);
                     setShowProjectDropdown(false);
                   }}
                 >
@@ -188,99 +178,63 @@ const Creationmodule = () => {
         </div>
       </div>
 
-      {/* ================= COLUMN ================= */}
+      {/* STATUS */}
       <div className="form-group">
         <label>Status *</label>
-
-        <div className="user-dropdown">
-          <div
-            className={style["user-dropdown-trigger"]}
-            onClick={() => {
-              if (columns.length === 0) return;
-              setShowColumnDropdown((p) => !p);
-            }}
-          >
-            {selectedColumn ? selectedColumn.title : "Select column"}
-            <span className="arrow">▾</span>
-          </div>
-
-          {showColumnDropdown && (
-            <div className={style["user-dropdown-menu"]}>
-              {columns.map((col) => (
-                <div
-                  key={col.id}
-                  className="user-option"
-                  onClick={() => {
-                    setSelectedColumn(col);
-                    setShowColumnDropdown(false);
-                  }}
-                >
-                  {col.title}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <select
+          value={selectedColumn?.id || ""}
+          onChange={(e) =>
+            setSelectedColumn(columns.find((c) => c.id === e.target.value))
+          }
+        >
+          {columns.map((col) => (
+            <option key={col.id} value={col.id}>
+              {col.title}
+            </option>
+          ))}
+        </select>
       </div>
 
-      {/* ================= TITLE ================= */}
+      {/* TITLE */}
       <div className="form-group">
         <label>Title *</label>
         <input value={title} onChange={(e) => setTitle(e.target.value)} />
       </div>
 
-      {/* ================= ASSIGNEES ================= */}
-      <div className="form-group">
-        <label>Assign Users</label>
-
-        <div className="user-dropdown">
-          <div
-            className={style["user-dropdown-trigger"]}
-            onClick={() => setShowUserDropdown((p) => !p)}
-          >
-            {selectedUsers.length === 0
-              ? "Assign users"
-              : `${selectedUsers.length} user selected`}
-            <span className="arrow">▾</span>
-          </div>
-
-          {showUserDropdown && (
-            <div className={style["user-dropdown-menu"]}>
-              {users.map((u) => {
-                const selected = selectedUsers.includes(u.id);
-                return (
-                  <div
-                    key={u.id}
-                    className={`user-option ${selected ? "selected" : ""}`}
-                    onClick={() =>
-                      setSelectedUsers((prev) =>
-                        selected
-                          ? prev.filter((id) => id !== u.id)
-                          : [...prev, u.id]
-                      )
-                    }
-                  >
-                    <span className="user-name">{u.name || u.email}</span>
-                    {selected && <span className="check">✔</span>}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ================= SUMMARY ================= */}
+      {/* SUMMARY */}
       <div className="form-group">
         <label>Summary</label>
+        <TextEditor value={summary} onChange={setSummary} />
+      </div>
+
+      {/* DESCRIPTION */}
+      <div className="form-group">
+        <label>Description</label>
+        <TextEditor value={description} onChange={setDescription} />
+      </div>
+
+      {/* DUE DATE */}
+      <div className="form-group">
+        <label>Due date</label>
         <input
-          value={summary}
-          onChange={(e) => setSummary(e.target.value)}
+          type="date"
+          value={dueDate}
+          onChange={(e) => setDueDate(e.target.value)}
         />
       </div>
 
+      {/* PRIORITY */}
+      <div className="form-group">
+        <label>Priority</label>
+        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
       <button
-        className="admin-btn primary"
+        className={style["create-btn"]}
         disabled={!title || !selectedProject || !selectedColumn}
         onClick={handleCreateTicket}
       >

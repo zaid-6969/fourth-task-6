@@ -71,7 +71,18 @@ const Kanban = ({ projectId, projectName }) => {
   }, [columns, projectId]);
 
   /* ➕ ADD CARD */
-  const addCard = (columnId, content) => {
+  const addCard = async (columnId, content) => {
+    const ticketRef = await addDoc(collection(db, "tickets"), {
+      title: content,
+      summary: "",
+      description: "",
+      projectId,
+      columnId,
+      createdBy: user.uid,
+      createdByName: user.displayName || user.email,
+      createdAt: new Date().toISOString(),
+    });
+
     dispatch(
       setColumns(
         columns.map((col) =>
@@ -82,6 +93,7 @@ const Kanban = ({ projectId, projectName }) => {
                   ...col.items,
                   {
                     id: Date.now().toString(),
+                    ticketId: ticketRef.id, // 🔥 NOW IT WORKS
                     content,
                     columnId,
                     columnTitle: col.title,
@@ -91,9 +103,9 @@ const Kanban = ({ projectId, projectName }) => {
                   },
                 ],
               }
-            : col
-        )
-      )
+            : col,
+        ),
+      ),
     );
   };
 
@@ -153,8 +165,12 @@ const Kanban = ({ projectId, projectName }) => {
                 dispatch(
                   setColumns([
                     ...columns,
-                    { id: Date.now().toString(), title: columnTitle, items: [] },
-                  ])
+                    {
+                      id: Date.now().toString(),
+                      title: columnTitle,
+                      items: [],
+                    },
+                  ]),
                 );
                 setColumnTitle("");
                 setShowColumnInput(false);
@@ -164,8 +180,11 @@ const Kanban = ({ projectId, projectName }) => {
             </button>
           </div>
         ) : (
-          <button onClick={() => setShowColumnInput(true)}>
-            <FiPlus /> Add column
+          <button
+            className="add-column-column"
+            onClick={() => setShowColumnInput(true)}
+          >
+            <FiPlus />
           </button>
         )}
       </div>

@@ -1,18 +1,14 @@
-/* DEFAULT (DARK) */
 :root {
-  /* CARD */
   --card-bg: #242528;
   --card-text: #e6e6e6;
   --card-subtext: #a1a1aa;
   --card-border: #2f3033;
   --card-hover: #2c2d31;
 
-  /* ACCENT */
   --card-accent: #693200;
   --card-count-bg: #2f3033;
 }
 
-/* LIGHT THEME (JIRA-LIKE) */
 [data-theme="light"] {
   --card-bg: #ffffff;
   --card-text: #172b4d;

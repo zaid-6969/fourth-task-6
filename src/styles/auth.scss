@@ -1,9 +1,5 @@
 @import "_colors";
 
-/* =========================
-   FULL PAGE CENTER
-========================= */
-
 .auth-page {
   min-height: 100vh;
   background: var(--bg);
@@ -11,10 +7,6 @@
   align-items: center;
   justify-content: center;
 }
-
-/* =========================
-   AUTH CARD
-========================= */
 
 .auth-card {
   width: 360px;
@@ -31,20 +23,12 @@
   gap: 16px;
 }
 
-/* =========================
-   TITLE
-========================= */
-
 .auth-card h2 {
   margin: 0 0 10px;
   color: var(--text);
   font-size: 22px;
   text-align: center;
 }
-
-/* =========================
-   INPUT
-========================= */
 
 .auth-card input {
   width: 100%;
@@ -72,10 +56,6 @@
   border-color: var(--primary);
   box-shadow: 0 0 0 2px rgba(102, 157, 241, 0.25);
 }
-
-/* =========================
-   BUTTON
-========================= */
 
 .auth-card button {
   margin-top: 10px;

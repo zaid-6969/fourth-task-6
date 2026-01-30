@@ -1,78 +1,5 @@
 @import "_colors";
-// @use "_colors" as mycolor;
-
-// body{
-//     background-color: $color2;
-//     color: $color1;
-// }
-
-// using slice or splice method like passing two or more color in one array and selecting color useing array method setting the value using index //
-
-// body{
-//     background-color: nth($color1,1);
-//     color: $color1;
-// }
-
-// nesting
-
-// body {
-//   margin: 0px;
-//   padding: 0px;
-//   h1 {
-//     color: black;
-//     background: white;
-//   }
-//   p {
-//     color: black;
-//     background: white;
-//   }
-// }
-
-//Inheritance
-
-// button{
-//     width: 300px;
-//     height: 250px;
-//     color: white;
-//     background-color: black;
-// }
-
-// h1{
-//     @extend button;
-// }
-
-// function type
-
-// @mixin button($bgc, $color: white) {
-//   background-color: $bgc;
-//   color: $color;
-//   padding: 1rem 2rem;
-//   border: none;
-//   cursor: pointer;
-//   &:hover {
-//     opacity: 0.8;
-//   }
-//   &:active {
-//     opacity: 0.2;
-//   }
-// }
-
-// .btn1 {
-//   @include button(mycolor.$color2);
-// }
-// .btn2 {
-//   @include button(blue, white);
-// }
-// .btn3 {
-//   @include button(red, white);
-// }
-
-@import "_colors";
 @import "_card";
-
-/* =========================
-   GLOBAL
-   ========================= */
 
 body {
   overflow: hidden;
@@ -87,10 +14,6 @@ body {
   margin: 0;
   padding: 0;
 }
-
-/* =========================
-   TYPOGRAPHY
-   ========================= */
 
 h1 {
   font-size: clamp(2rem, 4vw, 4rem);
@@ -118,10 +41,6 @@ button {
   font-size: clamp(0.9rem, 1vw, 2.1rem);
   font-weight: 600;
 }
-
-/* =========================
-   NAVBAR
-   ========================= */
 
 .navbar-container {
   @include common();
@@ -187,17 +106,21 @@ button {
 
     button {
       background: var(--primary);
-      color: #fff;
+      color: black;
       padding: 7px;
+      font-weight: 600;
       border: 0;
       border-radius: 4px;
-
       display: flex;
       align-items: center;
       gap: 5px;
-
       font-size: 15px;
-      font-weight: 300;
+      font-weight: 500;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
   }
 
@@ -220,7 +143,7 @@ button {
   display: flex;
   width: 100%;
   height: 94vh;
-  padding-top: 45px;
+  padding-top: 30px;
 }
 
 ::-webkit-scrollbar {
@@ -234,10 +157,6 @@ button {
   outline: none;
 }
 
-/* =========================
-   AUTH PAGES
-   ========================= */
-
 .auth-container,
 .auth-page {
   display: flex;
@@ -250,7 +169,6 @@ button {
   background: var(--bg);
 }
 
-/* AUTH CARD (KEPT, THEME-SAFE) */
 .auth-card {
   width: 360px;
   height: 350px;
@@ -326,28 +244,25 @@ button {
   transform: scale(0.98);
 }
 
-/* =========================
-   SUPPORT CARD (UNCHANGED)
-   ========================= */
-
 .support-card-wrapper {
   width: 265px;
 }
 
 .support-card {
   display: flex;
+  width: 255px;
   background: var(--surface);
   border-radius: 3px;
   overflow: hidden;
   color: var(--text);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transform: translateY(-1px);
   }
 }
 
@@ -356,10 +271,6 @@ button {
   align-items: center;
   gap: 10px;
 }
-
-/* =========================
-   PROFILE DROPDOWN
-   ========================= */
 
 .profile-wrapper {
   position: relative;
@@ -435,10 +346,6 @@ button {
   border: none;
 }
 
-/* =========================
-   THEME DROPDOWN
-========================= */
-
 .theme-wrapper {
   position: relative;
   display: flex;
@@ -460,17 +367,16 @@ button {
 }
 
 .theme-dropdown {
+  display: flex;
+  flex-direction: column;
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
-
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 8px;
-
-  min-width: 140px;
+  width: 140px;
   padding: 6px;
-
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   z-index: 100;
 }
@@ -496,12 +402,118 @@ button {
   }
 }
 
-.theme-dropdown{
-  display: flex;
-  flex-direction: column;
+.drop-down-option {
+  width: 100%;
 }
 
+.jira-editor {
+  background: #22272b;
+  border: 1px solid #393939;
+  color: #dee4ea;
+}
 
-.drop-down-option{
-  width: 100%;
+.jira-editor .ql-toolbar {
+  background: #2c333a;
+  border: none;
+  border-bottom: 1px solid #3d444d;
+}
+
+.jira-editor .ql-toolbar button,
+.jira-editor .ql-toolbar .ql-picker {
+  color: #dee4ea;
+}
+
+.jira-editor .ql-toolbar button:hover,
+.jira-editor .ql-toolbar .ql-picker:hover {
+  color: #579dff;
+}
+
+.jira-editor .ql-toolbar button.ql-active {
+  color: #579dff;
+}
+
+.jira-editor .ql-container {
+  background: #22272b;
+  border: none;
+  color: #dee4ea;
+}
+
+.jira-editor .ql-editor {
+  color: #dee4ea;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.jira-editor .ql-editor.ql-blank::before {
+  color: #8c9bab;
+  font-style: normal;
+}
+
+.jira-editor .ql-editor a {
+  color: #579dff;
+}
+
+.jira-editor .ql-editor::-webkit-scrollbar {
+  width: 6px;
+}
+.jira-editor .ql-editor::-webkit-scrollbar-thumb {
+  background: #3d444d;
+  border-radius: 6px;
+}
+
+.ql-toolbar.ql-snow + .ql-container.ql-snow {
+  border-top: 0;
+  height: 100px;
+  overflow: scroll;
+}
+
+.ql-toolbar.ql-snow {
+  border: 1px solid #393939 !important;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  padding: 8px;
+}
+
+.ql-toolbar.ql-snow + .ql-container.ql-snow {
+  border-top: 0;
+  border: 1px solid #393939;
+  background-color: #1d1f23;
+}
+
+.admin-page {
+  padding: 24px;
+}
+
+.admin-create {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-project-card {
+  background: var(--card-bg, #1f2933);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button.danger {
+  background: #b42318;
+  color: white;
 }

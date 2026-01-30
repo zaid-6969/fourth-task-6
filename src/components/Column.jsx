@@ -39,6 +39,7 @@ const Column = ({
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleColumnDrop}
     >
+
       <h3
         draggable
         onDragStart={(e) =>
@@ -50,7 +51,6 @@ const Column = ({
       >
         {column.title}
       </h3>
-
       <div className="column-scroll">
         {items.length === 0 && (
           <div

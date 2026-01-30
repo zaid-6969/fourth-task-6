@@ -5,33 +5,23 @@
   padding: 0;
 }
 
-/* =========================
-   SIDEBAR WRAPPER
-========================= */
-
 .aside-container {
   width: 287px;
   height: 100vh;
-  background: var(--bg); /* ✅ #1d1f23 */
+  background: var(--bg); 
   border-right: 1px solid var(--border);
   transition: width 0.25s ease;
   overflow: hidden;
 }
 
-/* OPEN = NORMAL JIRA SIDEBAR */
 .aside-container.open {
   width: 287px;
 }
 
-/* COLLAPSED = NO SPACE TAKEN */
 .aside-container.collapsed {
   width: 0;
   border-right: none;
 }
-
-/* =========================
-   HOVER BEHAVIOR (JIRA MAGIC)
-========================= */
 
 .aside-container.collapsed:hover {
   width: 287px;
@@ -43,7 +33,6 @@
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
 }
 
-/* EDGE HOVER ZONE */
 .aside-container.collapsed::before {
   content: "";
   position: fixed;
@@ -53,8 +42,6 @@
   height: 100vh;
   background: transparent;
 }
-
-/* MENU */
 
 .aside-menu {
   @include reset();
@@ -71,7 +58,6 @@
   justify-content: center;
 }
 
-/* MAIN LINK */
 .aside-link {
   display: flex;
   align-items: center;
@@ -107,10 +93,6 @@
     border-radius: 999px;
   }
 }
-
-/* =========================
-   SPACES
-========================= */
 
 .space-toggle {
   justify-content: space-between;
@@ -159,10 +141,6 @@
 .aside-project-active .project-dot {
   background: var(--primary);
 }
-
-/* =========================
-   STARRED POPUP
-========================= */
 
 .starred-popup {
   position: fixed;
@@ -249,10 +227,6 @@
     color: var(--text);
   }
 }
-
-/* =========================
-   ANIMATION
-========================= */
 
 @keyframes dropdown {
   from {

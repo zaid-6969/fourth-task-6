@@ -1,42 +1,42 @@
-import React, { use, useEffect ,useState ,  useRef} from "react";
-import { FiGrid } from "react-icons/fi";
+import { useEffect, useState, useRef } from "react";
+import { FiGrid, FiPlus } from "react-icons/fi";
 import { GoSidebarCollapse, GoSidebarExpand } from "react-icons/go";
-import { FiPlus } from "react-icons/fi";
-import { IoMdNotificationsOutline } from "react-icons/io";
+import { IoMdNotificationsOutline, IoMdHelpCircleOutline } from "react-icons/io";
 import { LuSettings } from "react-icons/lu";
-import { IoMdHelpCircleOutline } from "react-icons/io";
+import { CiSun } from "react-icons/ci";
+import { FaMoon } from "react-icons/fa";
+
 import "../styles/app.scss";
 import image from "../assets/image/jira.jpg";
+import style from "../styles/btn.module.scss";
+
 import { useDispatch, useSelector } from "react-redux";
 import { toggleBox } from "../store/uiSlice";
 import { toggleModule } from "../store/module";
+import { toggleTheme } from "../store/themeSlice";
+
 import Logout from "../auth/Logout";
 import { auth } from "../firebase/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth/web-extension";
-import { CgProfile } from "react-icons/cg";
-import ProfileMenu from "../auth/LogOutreal";
-import { toggleTheme } from "../store/themeSlice";
-import { CiSun } from "react-icons/ci";
-import { FaMoon } from "react-icons/fa";
-import style from '../styles/btn.module.scss'
+import UserAvatar from "./UserAvatar";
+
 const Navbar = () => {
   const dispatch = useDispatch();
+
+  /* UI STATE */
   const showBox = useSelector((state) => state.ui.showBox);
+  const theme = useSelector((state) => state.theme.mode);
 
-  const loginUser = async (email, password) => {
-    try {
-      const { user } = await signInWithEmailAndPassword(auth, email, password);
+  /* AUTH STATE (Firebase) */
+  const [user, setUser] = useState(null);
 
-      return {
-        user,
-        role: user.email === "admin@gmail.com" ? "admin" : "user",
-      };
-    } catch (error) {
-      console.error("Login error:", error.message);
-      throw error;
-    }
-  };
+  useEffect(() => {
+    const unsub = auth.onAuthStateChanged((currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsub();
+  }, []);
 
+  /* DROPDOWN STATE */
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -46,52 +46,45 @@ const Navbar = () => {
         setOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const dispatchtheme = useDispatch();
-  const theme = useSelector((state) => state.theme.mode);
-
   const handleLogout = async () => {
-    await Logout(); // ✅ runs ONLY on click
+    await Logout();
   };
+
   return (
     <>
       <div className="navbar-container">
-        <ul style={{ fontSize: "20px" }}>
+        {/* LEFT */}
+        <ul>
           <button className="togglebtn" onClick={() => dispatch(toggleBox())}>
-            <li>
-              <span>
-                {showBox ? <GoSidebarExpand /> : <GoSidebarCollapse />}
-              </span>
-            </li>
+            <li>{showBox ? <GoSidebarExpand /> : <GoSidebarCollapse />}</li>
           </button>
-          <li style={{ fontSize: "20px" }}>
-            <span>
-              <FiGrid />
-            </span>
-          </li>
+
           <li>
-            <img src={image} alt="" />
+            <FiGrid />
+          </li>
+
+          <li className="logo">
+            <img src={image} alt="jira" />
             <p>Jira</p>
           </li>
         </ul>
-        <div>
+
+        {/* CENTER */}
+        <div className="navbar-center">
           <input placeholder="🔍  Search" type="text" />
-          {
-            <button
-              className="togglebtn"
-              onClick={() => dispatch(toggleModule())}
-            >
-              <span>
-                <FiPlus />
-              </span>
-              Create
-            </button>
-          }
+          <button
+            className="togglebtn"
+            onClick={() => dispatch(toggleModule())}
+          >
+            <FiPlus /> Create
+          </button>
         </div>
+
+        {/* RIGHT */}
         <ul>
           <li>
             <IoMdNotificationsOutline />
@@ -102,40 +95,46 @@ const Navbar = () => {
           <li>
             <LuSettings />
           </li>
-          <div className="theme-wrapper" ref={dropdownRef}>
-            {/* BUTTON */}
+
+          {/* THEME + LOGOUT */}
+          {/* <div className="theme-wrapper" ref={dropdownRef}>
             <button
               className="profile-theme"
               onClick={() => setOpen((p) => !p)}
             >
-              {theme === "dark" ? <CiSun /> : <FaMoon />}
+              <UserAvatar
+              name={
+                user?.displayName ||
+                user?.email?.charAt(0).toUpperCase() ||
+                "U"
+              }
+            />
             </button>
 
-            {/* DROPDOWN */}
             {open && (
               <section className="theme-dropdown">
-                <div 
-                className={style["drop-down-option"]}
-                onClick={handleLogout}
+                <div
+                  style={{backgroundColor:"",}}
+                  className={style["drop-down-option"]}
+                  onClick={handleLogout}
                 >
-                 Logout
+                  Logout
                 </div>
 
                 <div
-                className={style["drop-down-option"]}
-                  onClick={() => dispatchtheme(toggleTheme())}
+                  className={style["drop-down-option"]}
+                  onClick={() => dispatch(toggleTheme())}
                 >
-                 {theme === "dark" ? <CiSun /> : <FaMoon />} Toggle theme
+                  {theme === "dark" ? <CiSun /> : <FaMoon />} Toggle theme
                 </div>
               </section>
             )}
-          </div>
+          </div> */}
         </ul>
       </div>
-      <div
-        style={{ paddingTop: "45px", position: "fixed" }}
-        className="hr"
-      ></div>
+
+      {/* SEPARATOR */}
+      <div className="hr" />
     </>
   );
 };

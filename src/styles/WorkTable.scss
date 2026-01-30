@@ -1,9 +1,5 @@
 @import "_colors";
 
-/* =========================
-   WORK TABLE CONTAINER
-========================= */
-
 .worktable-container {
   margin-top: 16px;
   background: var(--surface);
@@ -12,20 +8,12 @@
   border: 1px solid var(--border);
 }
 
-/* =========================
-   TABLE
-========================= */
-
 .worktable {
   width: 100%;
   min-width: 1000px;
   border-collapse: collapse;
   color: var(--text);
 }
-
-/* =========================
-   HEADER
-========================= */
 
 .worktable thead {
   background: var(--bg);
@@ -41,10 +29,6 @@
   white-space: nowrap;
 }
 
-/* =========================
-   ROWS
-========================= */
-
 .worktable tbody tr {
   transition: background 0.15s ease;
 }
@@ -53,10 +37,6 @@
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* =========================
-   CELLS
-========================= */
-
 .worktable td {
   padding: 10px 12px;
   font-size: 13px;
@@ -64,10 +44,6 @@
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
-
-/* =========================
-   WORK COLUMN
-========================= */
 
 .work-col {
   display: flex;
@@ -84,10 +60,6 @@
   color: var(--text);
   font-size: 17px;
 }
-
-/* =========================
-   PRIORITY
-========================= */
 
 .priority {
   padding: 3px 8px;
@@ -107,10 +79,6 @@
   color: #ff5a5a;
 }
 
-/* =========================
-   STATUS
-========================= */
-
 .status {
   padding: 3px 8px;
   border-radius: 6px;
@@ -118,10 +86,6 @@
   font-weight: 600;
   white-space: nowrap;
 }
-
-/* NOTE:
-   class names with spaces must be escaped in CSS
-*/
 
 .status.to\ do {
   background: rgba(255, 255, 255, 0.08);

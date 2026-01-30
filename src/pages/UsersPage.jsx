@@ -87,7 +87,7 @@ const UsersPage = () => {
       {showModule && (
         <div className="creation-module">
           <Creationmodule />
-          <TextEditor />
+
         </div>
       )}
 
@@ -124,7 +124,7 @@ const UsersPage = () => {
 
               <div className="home-tabination">
                 <Tabination style={{ height: "45vh" }} tabs={tabs} />
-                <TextEditor  value={summary} onChange={setSummary}  />
+                {/* <TextEditor  value={summary} onChange={setSummary}  /> */}
               </div>
             </div>
           </div>

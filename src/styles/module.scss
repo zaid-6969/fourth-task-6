@@ -1,29 +1,25 @@
 @import "_colors";
 
-/* =========================
-   CREATE TASK MODAL
-========================= */
-
 .create-task {
   width: 520px;
+  height: 520px;
   max-width: 92%;
-
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 28px 30px;
-
   color: var(--text);
   z-index: 100;
-
+  overflow: scroll;
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.45),
     inset 0 0 0 1px var(--border);
 
+
+    
   h1 {
     font-size: 20px;
     font-weight: 600;
@@ -37,10 +33,6 @@
     margin-bottom: 22px;
   }
 }
-
-/* =========================
-   CLOSE BUTTON
-========================= */
 
 .close-btn {
   position: absolute;
@@ -66,10 +58,6 @@
   }
 }
 
-/* =========================
-   FORM
-========================= */
-
 .form-group {
   display: flex;
   flex-direction: column;
@@ -85,7 +73,7 @@
   select {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
 
     padding: 10px 12px;
     font-size: 14px;
@@ -104,18 +92,10 @@
   }
 }
 
-/* =========================
-   HINT TEXT
-========================= */
-
 .hint {
   font-size: 12px;
   color: var(--muted);
 }
-
-/* =========================
-   LEARN LINK
-========================= */
 
 .learn {
   font-size: 13px;
